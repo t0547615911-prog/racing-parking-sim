@@ -8,92 +8,92 @@
     {
       "id": 1,
       "name": "Setup, repo, deps, architecture",
-      "window": "0–5 min",
+      "window": "0\u20135 min",
       "status": "done"
     },
     {
       "id": 2,
       "name": "Parallel development: engine, environment, levels, UI, backend",
-      "window": "5–15 min",
+      "window": "5\u201315 min",
       "status": "done"
     },
     {
       "id": 3,
       "name": "First integrated playable cockpit demo",
-      "window": "15–25 min",
+      "window": "15\u201325 min",
       "status": "done"
     },
     {
       "id": 4,
       "name": "All ten levels",
-      "window": "25–38 min",
+      "window": "25\u201338 min",
       "status": "done"
     },
     {
       "id": 5,
       "name": "Developer mode, scoring, database, polish",
-      "window": "38–48 min",
+      "window": "38\u201348 min",
       "status": "done"
     },
     {
       "id": 6,
       "name": "Automated testing, bug fixing, optimisation",
-      "window": "48–56 min",
+      "window": "48\u201356 min",
       "status": "done"
     },
     {
       "id": 7,
       "name": "Final build, demo, screenshots, report",
-      "window": "56–60 min",
+      "window": "56\u201360 min",
       "status": "done"
     }
   ],
   "agents": [
     {
       "id": "pm",
-      "name": "Agent 1 – Project Manager / Architect",
+      "name": "Agent 1 \u2013 Project Manager / Architect",
       "status": "done",
       "currentTask": "Final build, QA report and delivery",
       "updatedAt": "2026-12-22T15:53:21.404Z"
     },
     {
       "id": "engine",
-      "name": "Agent 2 – Game Engine Developer",
+      "name": "Agent 2 \u2013 Game Engine Developer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.927Z"
     },
     {
       "id": "env",
-      "name": "Agent 3 – 3D Environment & Asset Specialist",
+      "name": "Agent 3 \u2013 3D Environment & Asset Specialist",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.943Z"
     },
     {
       "id": "levels",
-      "name": "Agent 4 – Level Designer",
+      "name": "Agent 4 \u2013 Level Designer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.960Z"
     },
     {
       "id": "ui",
-      "name": "Agent 5 – UI/UX Developer",
+      "name": "Agent 5 \u2013 UI/UX Developer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.977Z"
     },
     {
       "id": "backend",
-      "name": "Agent 6 – Backend Engineer",
+      "name": "Agent 6 \u2013 Backend Engineer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.993Z"
     },
     {
       "id": "qa",
-      "name": "Agent 7 – QA Engineer",
+      "name": "Agent 7 \u2013 QA Engineer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:30.010Z"
@@ -757,7 +757,8 @@
   ],
   "demo": {
     "url": "https://6olpusjpbnn9z8xq2by4bp50l.fr-1.share.islo.dev",
-    "instructions": "Islo preview (org members). Local: npm run dev → http://localhost:5173 (?dev=1 for developer mode, ?quality=low for slow machines); npm run build && npm start → :3001"
+    "instructions": "Islo preview (org members). Local: npm run dev \u2192 http://localhost:5173 (?dev=1 for developer mode, ?quality=low for slow machines); npm run build && npm start \u2192 :3001",
+    "devUrl": "https://9dqykgrc5wmqpflge2md0kn69.fr-1.share.islo.dev/?dev=1"
   },
   "reports": [
     {
@@ -769,7 +770,7 @@
     {
       "at": "2026-12-22T15:33:30.075Z",
       "milestone": 4,
-      "summary": "First integrated playable cockpit build: level 1 loads and drives in headless Chromium. Fixed slow-motion physics on low-FPS renderers (substep cap 5→30, real FPS counter). 34/34 unit tests green.",
+      "summary": "First integrated playable cockpit build: level 1 loads and drives in headless Chromium. Fixed slow-motion physics on low-FPS renderers (substep cap 5\u219230, real FPS counter). 34/34 unit tests green.",
       "next": "Run full E2E suite, screenshot all 10 levels, production build with dev tools stripped."
     },
     {
