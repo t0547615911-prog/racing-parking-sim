@@ -1,0 +1,70 @@
+[line]
+name = "racing-sim-pr-qa"
+
+[[triggers]]
+id = "pr-opened"
+type = "integration_trigger"
+provider = "github"
+name = "pull_request.opened"
+selector = { provider = "github", kind = "repository", scope = "selected", repositories = ["t0547615911-prog/racing-parking-sim"] }
+outputs = { pull_request_url = { type = "trigger_path", path = "trigger.raw.pull_request.html_url" }, pull_request_number = { type = "trigger_path", path = "trigger.raw.pull_request.number" }, repository = { type = "trigger_path", path = "trigger.raw.repository.full_name" } }
+
+[[triggers]]
+id = "pr-reopened"
+type = "integration_trigger"
+provider = "github"
+name = "pull_request.reopened"
+selector = { provider = "github", kind = "repository", scope = "selected", repositories = ["t0547615911-prog/racing-parking-sim"] }
+outputs = { pull_request_url = { type = "trigger_path", path = "trigger.raw.pull_request.html_url" }, pull_request_number = { type = "trigger_path", path = "trigger.raw.pull_request.number" }, repository = { type = "trigger_path", path = "trigger.raw.repository.full_name" } }
+
+[[triggers]]
+id = "pr-updated"
+type = "integration_trigger"
+provider = "github"
+name = "pull_request.synchronize"
+selector = { provider = "github", kind = "repository", scope = "selected", repositories = ["t0547615911-prog/racing-parking-sim"] }
+outputs = { pull_request_url = { type = "trigger_path", path = "trigger.raw.pull_request.html_url" }, pull_request_number = { type = "trigger_path", path = "trigger.raw.pull_request.number" }, repository = { type = "trigger_path", path = "trigger.raw.repository.full_name" } }
+
+[[stages]]
+id = "test"
+agent = "sim-test-runner"
+sandbox_name = "racing-sim-qa-{{line_run_id}}"
+params.pull_request_url = { type = "string", required = true }
+params.pull_request_number = { type = "integer", required = true }
+params.repository = { type = "string", required = true }
+outputs.verdict = { type = "string", enum = ["pass", "fail"], required = true }
+outputs.results = { type = "string", required = true }
+outputs.summary = { type = "string", required = true }
+
+[[stages]]
+id = "report"
+agent = "sim-qa-reporter"
+sandbox_name = "racing-sim-qa-{{line_run_id}}"
+params.results = { type = "string", required = true }
+params.verdict = { type = "string", required = true }
+params.pull_request_url = { type = "string", required = true }
+outputs.comment_url = { type = "string", required = true }
+outputs.summary = { type = "string", required = true }
+
+[[transitions]]
+id = "start"
+type = "conditional"
+from = "trigger"
+to = "test"
+when = { op = "always" }
+params = { pull_request_url = { type = "input", name = "pull_request_url" }, pull_request_number = { type = "input", name = "pull_request_number" }, repository = { type = "input", name = "repository" } }
+
+[[transitions]]
+id = "test-to-report"
+type = "conditional"
+from = "test"
+to = "report"
+when = { op = "eq", left = { type = "stage", path = "$.status" }, right = { type = "literal", value = "succeeded" } }
+params = { results = { type = "output", stage = "test", name = "results" }, verdict = { type = "output", stage = "test", name = "verdict" }, pull_request_url = { type = "input", name = "pull_request_url" } }
+
+[[transitions]]
+id = "finish"
+type = "conditional"
+from = "report"
+to = "done"
+when = { op = "eq", left = { type = "stage", path = "$.status" }, right = { type = "literal", value = "succeeded" } }
