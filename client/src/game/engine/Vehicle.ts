@@ -58,7 +58,7 @@ export const VEHICLE_SPEC = {
   topSpeedTaper: 7, // m/s band over which drive force fades to 0
   reverseForce: 4200,
   reverseTopSpeed: 6.95, // m/s (25 km/h)
-  brakeForce: 11500, // N total at full brake
+  brakeForce: 13500, // N total at full brake
   brakeFrontShare: 0.65,
   handbrakeForce: 6000, // N per rear wheel
   // Resistances
@@ -71,9 +71,25 @@ export const VEHICLE_SPEC = {
   maxSteerLow: 0.6, // rad at standstill
   maxSteerHigh: 0.12, // rad asymptote at speed
   steerSpeedFalloffKmh: 45,
-  steerRate: 2.6, // normalized units / s toward target (low speed)
-  steerRateHigh: 1.4, // at high speed
-  steerReturnRate: 4.0, // normalized units / s when centering
+  steerRate: 3.0, // normalized units / s toward target (low speed)
+  steerRateHigh: 1.8, // at high speed
+  steerReturnRate: 4.5, // normalized units / s when centering
+  steerEase: 9, // 1/s — ease-out gain as the wheel approaches its target
+  steerAccel: 34, // normalized units / s^2 — ease-in (no twitch on key taps)
+  // Driver assists (easy, forgiving handling for keyboard players)
+  wheelbase: 2.65, // m (wheelFrontZ..wheelRearZ)
+  /** Steering lock is capped so a full-lock turn never asks for more than this lateral g. */
+  assistLatAccel: 15.5, // m/s^2
+  yawAssistGain: 3.2, // 1/s — pulls the yaw rate toward what the steering asks for
+  yawAssistMax: 2.2, // rad/s^2 cap on the assist
+  slipAssistGain: 2.4, // 1/s — bleeds off sideways slide
+  slipAssistMax: 7, // m/s^2 cap on the assist
+  // Pedal smoothing (keys are on/off — these ramps make them feel analog)
+  throttleRiseLow: 2.8, // 1/s at parking speed (gentle creep)
+  throttleRiseHigh: 6.0, // 1/s above ~40 km/h
+  throttleFall: 9.0,
+  brakeRise: 5.5,
+  brakeFall: 12.0,
 } as const;
 
 /** Chassis-centre height above ground when settled (measured in tests). */
@@ -125,6 +141,9 @@ export class Vehicle {
   private input: VehicleInput = { throttle: 0, brake: 0, steer: 0, handbrake: false };
   private held = false;
   private steer = 0; // smoothed -1..1
+  private steerVel = 0; // normalized units / s
+  private thrS = 0; // smoothed pedals 0..1
+  private brkS = 0;
   private _steerAngle = 0; // road-wheel angle, + = right
   private reverse = false;
   private appliedThrottle = 0;
@@ -231,17 +250,40 @@ export class Vehicle {
     const kmh = absFwd * 3.6;
 
     const held = this.held;
-    const thr = held ? 0 : this.input.throttle;
-    const brk = held ? 0 : this.input.brake;
     const hb = held ? false : this.input.handbrake;
 
-    // ---- steering: rate-limited, self-centering, speed-sensitive ----
+    // ---- pedals: short ramps so on/off keys behave like smooth analog pedals ----
+    if (held) {
+      this.thrS = 0;
+      this.brkS = 0;
+    } else {
+      const lowT = clamp(kmh / 40, 0, 1);
+      const thrRise = S.throttleRiseLow + (S.throttleRiseHigh - S.throttleRiseLow) * lowT;
+      const tIn = this.input.throttle;
+      const bIn = this.input.brake;
+      this.thrS = moveToward(this.thrS, tIn, (tIn > this.thrS ? thrRise : S.throttleFall) * dt);
+      this.brkS = moveToward(this.brkS, bIn, (bIn > this.brkS ? S.brakeRise : S.brakeFall) * dt);
+    }
+    const thr = this.thrS;
+    const brk = this.brkS;
+
+    // ---- steering: eased (accel-limited in, exponential out), self-centering, speed-sensitive ----
     const target = held ? 0 : this.input.steer;
     const centering = target === 0 || Math.sign(target) !== Math.sign(this.steer) || Math.abs(target) < Math.abs(this.steer);
     const speedT = clamp(kmh / 150, 0, 1);
     const rate = centering ? S.steerReturnRate : S.steerRate + (S.steerRateHigh - S.steerRate) * speedT;
-    this.steer = moveToward(this.steer, target, rate * dt);
-    const maxAngle = S.maxSteerHigh + (S.maxSteerLow - S.maxSteerHigh) * Math.exp(-kmh / S.steerSpeedFalloffKmh);
+    const wantVel = clamp((target - this.steer) * S.steerEase, -rate, rate);
+    this.steerVel = moveToward(this.steerVel, wantVel, S.steerAccel * dt);
+    this.steer = clamp(this.steer + this.steerVel * dt, -1, 1);
+    if (Math.abs(target - this.steer) < 0.002 && Math.abs(this.steerVel) < 0.05) {
+      this.steer = target;
+      this.steerVel = 0;
+    }
+    // Lock: full at parking speed, then limited so a full-lock turn stays inside the tyres' grip
+    // (the car turns as hard as it safely can instead of ploughing or spinning).
+    const speedLock = S.maxSteerHigh + (S.maxSteerLow - S.maxSteerHigh) * Math.exp(-kmh / S.steerSpeedFalloffKmh);
+    const gripLock = Math.atan((S.wheelbase * S.assistLatAccel) / Math.max(absFwd * absFwd, 1));
+    const maxAngle = hb ? speedLock : Math.min(speedLock, Math.max(gripLock, 0.012));
     this._steerAngle = this.steer * maxAngle;
 
     // ---- drive / brake / reverse logic ----
@@ -267,7 +309,8 @@ export class Vehicle {
       } else {
         this.reverse = true;
         const v = Math.max(0, -fwdSpeed);
-        drive = -brk * S.reverseForce * clamp((S.reverseTopSpeed - v) / 1.5, 0, 1);
+        // soft launch in reverse so backing into a bay is easy to meter
+        drive = -brk * S.reverseForce * clamp((S.reverseTopSpeed - v) / 1.5, 0, 1) * (0.5 + 0.5 * clamp(v / 2.5, 0, 1));
         engineBraking = false;
       }
     }
@@ -336,6 +379,28 @@ export class Vehicle {
     }
     if (imp.x !== 0 || imp.y !== 0 || imp.z !== 0) b.applyImpulse(imp, true);
 
+    // ---- driving assists: follow the steering, kill slides (off while the handbrake is pulled) ----
+    if (!held && !hb && ground >= 3 && up.y > 0.9 && absFwd > 1.5) {
+      const fade = clamp((absFwd - 1.5) / 4, 0, 1);
+      const av = b.angvel();
+      const yawRate = av.x * up.x + av.y * up.y + av.z * up.z;
+      // kinematic (bicycle) yaw rate for the current steering; + steer = right = negative yaw
+      const wantYaw = (-fwdSpeed * Math.tan(this._steerAngle)) / S.wheelbase;
+      const yawAcc = clamp((wantYaw - yawRate) * S.yawAssistGain, -S.yawAssistMax, S.yawAssistMax) * fade;
+      const ti = yawAcc * S.inertia.y * dt;
+      b.applyTorqueImpulse({ x: up.x * ti, y: up.y * ti, z: up.z * ti }, true);
+      // sideways slide beyond a small natural slip angle is bled off
+      const right = rotate(q, 1, 0, 0, this.right);
+      const lat = lv.x * right.x + lv.y * right.y + lv.z * right.z;
+      const free = 0.35 + absFwd * 0.04;
+      const excess = Math.abs(lat) > free ? lat - Math.sign(lat) * free : 0;
+      if (excess !== 0) {
+        const acc = clamp(-excess * S.slipAssistGain, -S.slipAssistMax, S.slipAssistMax) * fade;
+        const li = acc * S.mass * dt;
+        b.applyImpulse({ x: right.x * li, y: right.y * li, z: right.z * li }, true);
+      }
+    }
+
     // ---- stability assist: self-right when tilted, damp roll/pitch when airborne ----
     const tiltSin = Math.hypot(up.z, up.x); // |up x Y|
     if (up.y < 0.94 || ground < 2) {
@@ -400,6 +465,9 @@ export class Vehicle {
     b.resetForces(true);
     b.resetTorques(true);
     this.steer = 0;
+    this.steerVel = 0;
+    this.thrS = 0;
+    this.brkS = 0;
     this._steerAngle = 0;
     this.reverse = false;
     for (let i = 0; i < 4; i++) {

@@ -166,6 +166,86 @@ describe('Vehicle', () => {
     world.free();
   });
 
+  it('assists: full-lock turn at speed neither spins nor slides, steering eases in', () => {
+    const { world, v } = makeWorld();
+    settle(world, v);
+    // key tap: after 0.05 s the wheel has barely moved (no twitch), after 0.7 s it is at full lock
+    v.setInput({ steer: 1 });
+    run(world, v, 0.05);
+    const tap = v.getState().steering;
+    run(world, v, 0.65);
+    const lock = v.getState().steering;
+    v.setInput({ steer: 0 });
+    run(world, v, 0.6);
+    const centred = v.getState().steering;
+    expect(tap).toBeGreaterThan(0);
+    expect(tap).toBeLessThan(0.12);
+    expect(lock).toBeGreaterThan(0.97);
+    expect(Math.abs(centred)).toBeLessThan(0.02);
+    // full lock at ~120 km/h, throttle pinned, then a sudden flick the other way
+    v.setInput({ throttle: 1 });
+    run(world, v, 8);
+    const sp = v.getState().speedKmh;
+    let maxSlip = 0;
+    let maxYawRate = 0;
+    let lastYaw = v.getState().rotationY;
+    const watch = () => {
+      const s = v.getState();
+      const r = { x: Math.cos(s.rotationY), z: -Math.sin(s.rotationY) };
+      const lat = s.velocity.x * r.x + s.velocity.z * r.z;
+      maxSlip = Math.max(maxSlip, Math.abs(Math.atan2(lat, Math.max(Math.abs(s.forwardSpeed), 1))));
+      let d = s.rotationY - lastYaw;
+      if (d > Math.PI) d -= Math.PI * 2;
+      if (d < -Math.PI) d += Math.PI * 2;
+      maxYawRate = Math.max(maxYawRate, Math.abs(d) / DT);
+      lastYaw = s.rotationY;
+    };
+    v.setInput({ throttle: 1, steer: 1 });
+    run(world, v, 3, watch);
+    const yawAfterRight = v.getState().rotationY;
+    v.setInput({ throttle: 1, steer: -1 });
+    run(world, v, 3, watch);
+    const s = v.getState();
+    console.log(`assist: from ${sp.toFixed(0)} km/h, max slip ${(maxSlip * 57.3).toFixed(1)} deg, max yaw rate ${maxYawRate.toFixed(2)} rad/s, end ${s.speedKmh.toFixed(0)} km/h`);
+    expect(yawAfterRight).toBeLessThan(-0.5); // it does turn
+    expect(maxSlip).toBeLessThan(0.14); // < 8 deg sideslip: no slide
+    expect(maxYawRate).toBeLessThan(1.2); // no spin
+    expect(s.speedKmh).toBeGreaterThan(80); // and it does not scrub its speed away
+    expect(v.getUp().y).toBeGreaterThan(0.95);
+    world.free();
+  });
+
+  it('low-speed control: a short throttle tap creeps, reverse is gentle, full lock gives a tight circle', () => {
+    const { world, v } = makeWorld();
+    settle(world, v);
+    v.setInput({ throttle: 1 });
+    run(world, v, 0.2);
+    v.setInput({ throttle: 0 });
+    const tapKmh = v.getState().speedKmh;
+    run(world, v, 4);
+    const rolled = Math.abs(v.getState().position.z);
+    v.setInput({ brake: 1 });
+    run(world, v, 0.5);
+    const revKmh = v.getState().speedKmh;
+    // tight circle at parking speed
+    v.setInput({ brake: 0, throttle: 0 });
+    run(world, v, 3);
+    v.setInput({ throttle: 0.35, steer: 1 });
+    run(world, v, 2);
+    const y0 = v.getState().rotationY;
+    const kmh = v.getState().speedKmh;
+    run(world, v, 1);
+    let dyaw = Math.abs(v.getState().rotationY - y0);
+    if (dyaw > Math.PI) dyaw = Math.PI * 2 - dyaw;
+    const radius = v.getState().speedKmh / 3.6 / Math.max(dyaw, 1e-3);
+    console.log(`creep: tap 0.2s -> ${tapKmh.toFixed(1)} km/h, rolled ${rolled.toFixed(2)} m; reverse 0.5s -> ${revKmh.toFixed(1)} km/h; circle at ${kmh.toFixed(0)} km/h radius ${radius.toFixed(1)} m`);
+    expect(tapKmh).toBeLessThan(2.5);
+    expect(rolled).toBeLessThan(1.5);
+    expect(revKmh).toBeLessThan(5);
+    expect(radius).toBeLessThan(9);
+    world.free();
+  });
+
   it('teleport places the car upright and stopped at ground-level position + yaw', () => {
     const { world, v } = makeWorld();
     settle(world, v);

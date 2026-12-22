@@ -515,7 +515,7 @@ export class Game implements GameController {
     this.rig.update(dt, state);
     if (this.cockpit) {
       try {
-        this.cockpit.setSteering(v.steerAngle * 8);
+        this.cockpit.setSteering(v.steerAngle * 5 + v.steering * 1.4);
         this.cockpit.setGauges(state.speedKmh, state.rpm, state.gear);
       } catch {
         /* ignore */
@@ -599,6 +599,11 @@ export class Game implements GameController {
 
   private render(): void {
     if (!this.renderer || !this.scene) return;
+    try {
+      this.cockpit?.renderMirrors?.(this.renderer, this.scene);
+    } catch (e) {
+      console.warn('[Game] mirror render failed', e);
+    }
     this.renderer.render(this.scene, this.rig.camera);
   }
 

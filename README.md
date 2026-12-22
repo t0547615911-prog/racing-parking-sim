@@ -30,10 +30,15 @@ Project monitoring dashboard: `http://localhost:3001/dashboard` (also proxied at
 |---|---|
 | W / ↑ | Accelerate |
 | S / ↓ | Brake, then reverse when stopped |
-| A / ← · D / → | Steer (smooth, progressive, speed-sensitive) |
+| A / ← · D / → | Steer (eased, self-centring, speed-sensitive — full lock is always safe) |
 | Space | Handbrake |
 | R | Reset vehicle (last checkpoint / start) |
 | Esc | Pause |
+
+Driving is assisted by default: pedals ramp smoothly, steering lock is limited to what the tyres can hold,
+and a stability assist stops slides and spins (pull the handbrake to slide on purpose).
+A standard gamepad also works: left stick / d-pad steer, RT or A accelerate, LT or X brake/reverse,
+B handbrake, Y reset, Start pause.
 
 ## Levels
 

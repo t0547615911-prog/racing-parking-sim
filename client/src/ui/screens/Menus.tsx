@@ -16,7 +16,7 @@ export function MenuBackground() {
 
 const CONTROLS: [string, string][] = [
   ['W / ↑', 'Accelerate'],
-  ['S / ↓', 'Brake · Reverse'],
+  ['S / ↓', 'Brake · hold to reverse'],
   ['A D / ← →', 'Steer'],
   ['Space', 'Handbrake'],
   ['R', 'Reset vehicle'],

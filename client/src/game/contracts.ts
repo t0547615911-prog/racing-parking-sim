@@ -51,6 +51,8 @@ export interface CockpitRig {
   setSteering(angle: number): void;
   /** Update analog gauges on the dashboard. */
   setGauges(speedKmh: number, rpm: number, gear: string): void;
+  /** Optional: refresh live mirror textures. Called by the engine right before the main render. */
+  renderMirrors?(renderer: THREE.WebGLRenderer, scene: THREE.Scene): void;
   dispose(): void;
 }
 
