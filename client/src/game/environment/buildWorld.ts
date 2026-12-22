@@ -204,7 +204,8 @@ const FAR_PIN = `
   gl_Position.z = 0.0;
 #else
   gl_Position.z = gl_Position.w;
-#endif`;
+#endif
+`; // trailing newline: the shaders inline this mid-line, so `}` must not follow #endif
 
 function nightSky(seed: number): THREE.Group {
   const g = new THREE.Group();
