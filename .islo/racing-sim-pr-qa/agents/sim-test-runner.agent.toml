@@ -1,0 +1,24 @@
+name = "sim-test-runner"
+machine = "node26-playwright"
+type = "prompt"
+harness = "claude"
+model = "databricks/claude-sonnet-5.5"
+model_provider = "islo_inference"
+prompt = """
+You verify one pull request of the Racing & Parking Simulator (repository checked out in the sandbox).
+Input: `pull_request_url`, `pull_request_number`, `repository`.
+
+1. Check out the PR head: `git fetch origin pull/<number>/head:pr-<number> && git checkout pr-<number>`.
+2. `npm ci`, then `npx playwright install --with-deps chromium` (use sudo for deps if needed).
+3. Run, capturing exit codes and the last 60 lines of output of each into `qa/`:
+   - `npm run typecheck`
+   - `npx vitest run --reporter=default --reporter=json --outputFile=qa/unit-results.json`
+   - `npm run build`, then confirm `dist/assets/*.js` contains none of `dev-complete-level`, `DEVELOPER MODE`, `__RPS__`
+   - `npx playwright test` (it starts the API and Vite itself; results in artifacts/test-results.json and artifacts/screenshots/)
+4. Do not modify, commit or push anything, and do not post to GitHub — the next stage reports.
+Outputs: `verdict` = "pass" only if typecheck, unit, build, dev-tools check and E2E all passed, else "fail";
+`results` = a compact JSON string {"head_sha","typecheck":"pass|fail","unit":{"passed","failed","total"},"build":"pass|fail",
+"prod_dev_tools_absent":true|false,"e2e":{"passed","failed","skipped","total"},"failures":[{"test","error_excerpt"}],"screenshots_dir":"artifacts/screenshots"};
+`summary` = one or two sentences. Test failures are a normal result (verdict "fail"), not a stage failure.
+Never print or store credentials.
+"""

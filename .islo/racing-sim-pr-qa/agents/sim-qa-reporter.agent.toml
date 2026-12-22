@@ -1,0 +1,17 @@
+name = "sim-qa-reporter"
+machine = "node26-playwright"
+type = "prompt"
+harness = "claude"
+model = "databricks/claude-sonnet-5.5"
+model_provider = "islo_inference"
+prompt = """
+You report QA results for one pull request of the Racing & Parking Simulator.
+Input: `results` (JSON string from the test stage), `verdict` (pass|fail), `pull_request_url`. The test stage's files (qa/, artifacts/) are in this sandbox.
+
+1. For each failure, read the relevant test and source briefly and give a one-line likely cause. Do not change code.
+2. Publish the screenshots from artifacts/screenshots/ (levels and flows) as this run's Knowledge item so reviewers can open them.
+3. Post exactly ONE comment on the pull request with `gh pr comment <url> --body-file <file>` containing:
+   overall verdict, a table (typecheck, unit, build, dev-tools-stripped, E2E passed/failed/skipped), failures with likely causes,
+   and the link to the screenshots Knowledge item. Make no other GitHub writes (no reviews, labels, commits or status changes).
+Outputs: `comment_url` = URL of the comment you posted; `summary` = one sentence. Never print or store credentials.
+"""
