@@ -1,0 +1,23 @@
+// PM integration smoke: node scripts/smoke.mjs <levelId> [driveMs] [outPrefix]
+import { chromium } from '@playwright/test';
+const [lvl = '1', driveMs = '2500', prefix = 'smoke'] = process.argv.slice(2);
+const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const errors = [];
+page.on('pageerror', (e) => errors.push(String(e).slice(0, 300)));
+page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') errors.push(m.type() + ': ' + m.text().slice(0, 300)); });
+const t0 = Date.now();
+await page.goto('http://localhost:5173/?dev=1');
+await page.getByTestId('btn-level-select').click();
+await page.getByTestId(`btn-start-level-${lvl}`).click();
+await page.getByTestId('hud').waitFor({ timeout: 60000 });
+const loadMs = Date.now() - t0;
+await page.waitForFunction(() => window.__RPS__?.getSnapshot?.()?.objective?.status === 'running', null, { timeout: 30000 });
+const snap = () => page.evaluate(() => { const s = window.__RPS__.getSnapshot(); return s && { pos: s.vehicle.position, yaw: +s.vehicle.rotationY.toFixed(3), kmh: +s.vehicle.speedKmh.toFixed(1), gear: s.vehicle.gear, wheels: s.vehicle.wheelsOnGround, obj: { st: s.objective.status, cp: `${s.objective.checkpointIndex}/${s.objective.checkpointCount}`, msg: s.objective.message, col: s.objective.collisions }, fps: Math.round(s.debug.fps), calls: s.debug.drawCalls, tris: s.debug.triangles }; });
+const before = await snap();
+await page.screenshot({ path: `artifacts/screenshots/${prefix}-L${lvl}-start.png` });
+await page.keyboard.down('KeyW'); await page.waitForTimeout(+driveMs); await page.keyboard.up('KeyW');
+const after = await snap();
+await page.screenshot({ path: `artifacts/screenshots/${prefix}-L${lvl}-driving.png` });
+console.log(JSON.stringify({ lvl, loadMs, before, after, errors: errors.slice(0, 12) }, null, 1));
+await browser.close();

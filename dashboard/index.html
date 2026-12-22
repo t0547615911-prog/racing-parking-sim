@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>RPS – Development Dashboard</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --surface-0: #111111; --surface-1: #191919; --surface-2: #222222; --line: #2e2e2e;
+    --text-primary: #efefef; --text-secondary: #9c9c9c;
+    --series-1: #338ced;
+    --good: #0aac23; --warning: #fbb315; --serious: #f18a59; --critical: #dc3c3d;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface-0); color: var(--text-primary); font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { padding: 18px 28px; border-bottom: 1px solid var(--line); display: flex; gap: 24px; align-items: baseline; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 20px; letter-spacing: .02em; }
+  header .meta { color: var(--text-secondary); }
+  main { padding: 20px 28px 60px; display: grid; gap: 18px; grid-template-columns: repeat(12, 1fr); }
+  .card { background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; } .span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
+  @media (max-width: 1100px) { .span-3, .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; } }
+  h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-secondary); font-weight: 600; }
+  .hero { font-size: 40px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .sub { color: var(--text-secondary); margin-top: 4px; }
+  .meter { height: 10px; background: var(--surface-2); border-radius: 4px; margin-top: 12px; overflow: hidden; }
+  .meter > div { height: 100%; background: var(--series-1); border-radius: 4px; transition: width .4s; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 600; font-size: 12px; }
+  tr:last-child td { border-bottom: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 600; font-size: 12px; }
+  .chip i { font-style: normal; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; color: #111; }
+  .s-done i, .s-passed i, .s-passing i { background: var(--good); }
+  .s-failed i, .s-failing i { background: var(--critical); color: #fff; }
+  .s-running i, .s-in_progress i { background: var(--series-1); color: #fff; }
+  .s-todo i, .s-idle i, .s-unknown i, .s-skipped i { background: #555; color: #eee; }
+  .s-warning i { background: var(--warning); }
+  .muted { color: var(--text-secondary); }
+  .pri { font-size: 11px; padding: 1px 6px; border: 1px solid var(--line); border-radius: 4px; color: var(--text-secondary); }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+  .gallery a { display: block; color: var(--text-secondary); text-decoration: none; font-size: 12px; }
+  .gallery img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: var(--surface-2); }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 6px; background: var(--series-1); color: #fff; text-decoration: none; font-weight: 600; margin-right: 8px; }
+  .btn.alt { background: var(--surface-2); border: 1px solid var(--line); }
+  ol.ms { list-style: none; padding: 0; margin: 0; }
+  ol.ms li { display: flex; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  ol.ms li:last-child { border-bottom: 0; }
+  ol.ms .w { margin-left: auto; color: var(--text-secondary); font-size: 12px; white-space: nowrap; }
+  .report { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; margin-bottom: 12px; }
+  .err { color: var(--serious); font-size: 12px; white-space: pre-wrap; }
+  details summary { cursor: pointer; color: var(--text-secondary); margin: 6px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Racing &amp; Parking Simulator — Development Dashboard</h1>
+  <span class="meta" id="clock"></span>
+  <span class="meta" id="updated"></span>
+</header>
+<main id="app"><div class="card span-12 muted">Loading status…</div></main>
+<script>
+const ICON = { done: '✓', passed: '✓', passing: '✓', failed: '✕', failing: '✕', running: '◐', in_progress: '◐', todo: '·', idle: '·', unknown: '?', skipped: '–' };
+const LABEL = { in_progress: 'In progress', todo: 'To do', done: 'Done', failed: 'Failed', running: 'Running', idle: 'Idle', passing: 'Passing', failing: 'Failing', unknown: 'Unknown', passed: 'Passed', skipped: 'Skipped' };
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const chip = (st) => `<span class="chip s-${esc(st)}"><i aria-hidden="true">${ICON[st] ?? '?'}</i>${esc(LABEL[st] ?? st)}</span>`;
+const ago = (iso) => { if (!iso) return ''; const s = Math.round((Date.now() - new Date(iso)) / 1000); return s < 60 ? `${s}s ago` : `${Math.round(s / 60)} min ago`; };
+
+function render(s) {
+  const tasks = s.tasks || [];
+  const done = tasks.filter((t) => t.status === 'done');
+  const failed = tasks.filter((t) => t.status === 'failed');
+  const open = tasks.filter((t) => t.status !== 'done' && t.status !== 'failed');
+  const pct = tasks.length ? Math.round((done.length / tasks.length) * 100) : 0;
+  const ms = (s.milestones || []).find((m) => m.id === s.currentMilestone) || {};
+  const elapsed = Math.max(0, (Date.now() - new Date(s.startedAt)) / 60000);
+  document.getElementById('clock').textContent = `Elapsed ${elapsed.toFixed(1)} / ${s.deadlineMinutes} min`;
+  document.getElementById('updated').textContent = `Status updated ${ago(s.updatedAt)}`;
+  const u = s.tests?.unit, e = s.tests?.e2e;
+  const testTile = (t, name) => t ? `<div class="hero">${t.passed}<span class="muted" style="font-size:20px"> / ${t.total}</span></div><div class="sub">${name} passed${t.failed ? ` · <span style="color:var(--critical)">✕ ${t.failed} failed</span>` : ''}${t.skipped ? ` · ${t.skipped} skipped` : ''} · ${ago(t.at)}</div>` : `<div class="hero muted">—</div><div class="sub">${name}: not run yet</div>`;
+  const shots = (s.screenshots || []);
+  document.getElementById('app').innerHTML = `
+  <section class="card span-3"><h2>Overall completion</h2><div class="hero">${pct}%</div><div class="sub">${done.length} of ${tasks.length} tracked tasks verified done</div><div class="meter" role="meter" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${pct}%"></div></div></section>
+  <section class="card span-3"><h2>Current milestone</h2><div class="hero" style="font-size:28px">M${esc(s.currentMilestone)}</div><div class="sub">${esc(ms.name)} · target ${esc(ms.window)}</div></section>
+  <section class="card span-3"><h2>Build status</h2><div style="margin:6px 0 4px">${chip(s.build?.status || 'unknown')}</div><div class="sub">${esc(s.build?.detail)}</div><div class="sub">${ago(s.build?.at)}</div></section>
+  <section class="card span-3"><h2>Playable demo</h2><div style="margin:6px 0 10px"><a class="btn" href="/" target="_blank">Play</a><a class="btn alt" href="/?dev=1" target="_blank">Dev mode</a></div><div class="sub">${esc(s.demo?.url ? s.demo.url + ' · ' : '')}${esc(s.demo?.instructions)}</div></section>
+
+  <section class="card span-3"><h2>Unit tests (Vitest)</h2>${testTile(u, 'Unit')}</section>
+  <section class="card span-3"><h2>E2E tests (Playwright)</h2>${testTile(e, 'E2E')}</section>
+  <section class="card span-6"><h2>Milestones</h2><ol class="ms">${(s.milestones || []).map((m) => `<li>${chip(m.status)}<span><b>M${m.id}</b> ${esc(m.name)}</span><span class="w">${esc(m.window)}</span></li>`).join('')}</ol></section>
+
+  <section class="card span-7"><h2>Agent activity</h2><table><thead><tr><th>Agent</th><th>Status</th><th>Current task</th><th>Updated</th></tr></thead><tbody>
+    ${(s.agents || []).map((a) => `<tr><td>${esc(a.name)}</td><td>${chip(a.status)}</td><td>${esc(a.currentTask)}</td><td class="muted">${ago(a.updatedAt || s.updatedAt)}</td></tr>`).join('')}
+  </tbody></table></section>
+  <section class="card span-5"><h2>Failed tasks (${failed.length})</h2>${failed.length ? `<table><tbody>${failed.map((t) => `<tr><td>${chip('failed')}</td><td>${esc(t.title)}<div class="err">${esc(t.evidence)}</div></td></tr>`).join('')}</tbody></table>` : '<div class="muted">None</div>'}
+    <h2 style="margin-top:18px">Open tasks (${open.length})</h2><table><tbody>${open.map((t) => `<tr><td>${chip(t.status)}</td><td>${esc(t.title)} <span class="pri">${esc(t.priority)}</span></td><td class="muted">${esc(t.owner)}</td></tr>`).join('')}</tbody></table></section>
+
+  <section class="card span-12"><h2>Completed tasks (${done.length})</h2><table><thead><tr><th></th><th>Task</th><th>Priority</th><th>Owner</th><th>Evidence</th></tr></thead><tbody>
+    ${done.map((t) => `<tr><td>${chip('done')}</td><td>${esc(t.title)}</td><td><span class="pri">${esc(t.priority)}</span></td><td class="muted">${esc(t.owner)}</td><td class="muted">${esc(t.evidence)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">None yet</td></tr>'}
+  </tbody></table></section>
+
+  <section class="card span-12"><h2>Test results</h2>
+    ${u ? `<details open><summary>Unit suites</summary><table><thead><tr><th>Status</th><th>Suite</th><th>Tests</th></tr></thead><tbody>${(u.suites || []).map((x) => `<tr><td>${chip(x.status)}</td><td>${esc(x.name)}</td><td>${x.tests}</td></tr>`).join('')}</tbody></table></details>` : '<div class="muted">Unit tests not run yet</div>'}
+    ${e ? `<details open><summary>E2E specs</summary><table><thead><tr><th>Status</th><th>Spec</th><th>Test</th><th>Duration</th></tr></thead><tbody>${(e.specs || []).map((x) => `<tr><td>${chip(x.status)}</td><td class="muted">${esc(x.file)}</td><td>${esc(x.title)}${x.error ? `<div class="err">${esc(x.error)}</div>` : ''}</td><td class="muted">${(x.ms / 1000).toFixed(1)}s</td></tr>`).join('')}</tbody></table></details>` : '<div class="muted">E2E tests not run yet</div>'}
+  </section>
+
+  <section class="card span-12"><h2>Screenshots (${shots.length}) — captured by automated browser</h2>
+    ${shots.length ? `<div class="gallery">${shots.map((x) => `<a href="/${esc(x.file)}" target="_blank"><img loading="lazy" src="/${esc(x.file)}?t=${encodeURIComponent(x.mtime || '')}" alt="${esc(x.caption)}"><div>${esc(x.caption)}</div></a>`).join('')}</div>` : '<div class="muted">No screenshots captured yet</div>'}
+  </section>
+
+  <section class="card span-12"><h2>Milestone reports</h2>
+    ${(s.reports || []).map((r) => `<div class="report"><b>M${esc(r.milestone)}</b> <span class="muted">${new Date(r.at).toLocaleTimeString()}</span><div>${esc(r.summary)}</div>${r.next ? `<div class="muted">Next: ${esc(r.next)}</div>` : ''}</div>`).join('')}
+  </section>`;
+}
+async function tick() {
+  try { const r = await fetch('/api/dev/status', { cache: 'no-store' }); if (r.ok) render(await r.json()); } catch (e) { /* server restarting */ }
+}
+tick(); setInterval(tick, 5000);
+</script>
+</body>
+</html>

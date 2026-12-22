@@ -1,0 +1,347 @@
+{
+  "project": "Racing & Parking Simulator",
+  "startedAt": "2026-12-22T15:08:42Z",
+  "deadlineMinutes": 60,
+  "updatedAt": "2026-12-22T15:23:12.170Z",
+  "currentMilestone": 2,
+  "milestones": [
+    {
+      "id": 1,
+      "name": "Setup, repo, deps, architecture",
+      "window": "0–5 min",
+      "status": "done"
+    },
+    {
+      "id": 2,
+      "name": "Parallel development: engine, environment, levels, UI, backend",
+      "window": "5–15 min",
+      "status": "in_progress"
+    },
+    {
+      "id": 3,
+      "name": "First integrated playable cockpit demo",
+      "window": "15–25 min",
+      "status": "todo"
+    },
+    {
+      "id": 4,
+      "name": "All ten levels",
+      "window": "25–38 min",
+      "status": "todo"
+    },
+    {
+      "id": 5,
+      "name": "Developer mode, scoring, database, polish",
+      "window": "38–48 min",
+      "status": "todo"
+    },
+    {
+      "id": 6,
+      "name": "Automated testing, bug fixing, optimisation",
+      "window": "48–56 min",
+      "status": "todo"
+    },
+    {
+      "id": 7,
+      "name": "Final build, demo, screenshots, report",
+      "window": "56–60 min",
+      "status": "todo"
+    }
+  ],
+  "agents": [
+    {
+      "id": "pm",
+      "name": "Agent 1 – Project Manager / Architect",
+      "status": "running",
+      "currentTask": "Verified backend endpoints + dashboard; waiting on engine/env/levels/UI for integration",
+      "updatedAt": "2026-12-22T15:23:12.170Z"
+    },
+    {
+      "id": "engine",
+      "name": "Agent 2 – Game Engine Developer",
+      "status": "running",
+      "currentTask": "Vehicle physics, input, cockpit camera, game loop",
+      "updatedAt": "2026-12-22T15:20:14.997112Z"
+    },
+    {
+      "id": "env",
+      "name": "Agent 3 – 3D Environment & Asset Specialist",
+      "status": "running",
+      "currentTask": "World builder, themes, cockpit model, asset search",
+      "updatedAt": "2026-12-22T15:20:14.997112Z"
+    },
+    {
+      "id": "levels",
+      "name": "Agent 4 – Level Designer",
+      "status": "running",
+      "currentTask": "10 levels + LevelRuntime",
+      "updatedAt": "2026-12-22T15:20:14.997112Z"
+    },
+    {
+      "id": "ui",
+      "name": "Agent 5 – UI/UX Developer",
+      "status": "running",
+      "currentTask": "Menus, HUD, pause/results, dev panel",
+      "updatedAt": "2026-12-22T15:20:14.997112Z"
+    },
+    {
+      "id": "backend",
+      "name": "Agent 6 – Backend Engineer",
+      "status": "running",
+      "currentTask": "node:http + node:sqlite API, client, optional Supabase mirror",
+      "updatedAt": "2026-12-22T15:20:14.997112Z"
+    },
+    {
+      "id": "qa",
+      "name": "Agent 7 – QA Engineer",
+      "status": "running",
+      "currentTask": "Playwright config + specs, WebGL sanity",
+      "updatedAt": "2026-12-22T15:20:14.997112Z"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "scaffold",
+      "title": "Project scaffold, deps, contracts, architecture",
+      "owner": "pm",
+      "priority": "P0",
+      "status": "done",
+      "evidence": "git commit 06f7239"
+    },
+    {
+      "id": "vehicle",
+      "title": "Rapier vehicle physics (accel, brake, reverse, steering, suspension, traction)",
+      "owner": "engine",
+      "priority": "P0",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "input",
+      "title": "Keyboard controls W/S/A/D/arrows/Space/R/Esc",
+      "owner": "engine",
+      "priority": "P0",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "camera",
+      "title": "Cockpit-only camera rig",
+      "owner": "engine",
+      "priority": "P0",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "gameloop",
+      "title": "Game loop, level loading, collision detection",
+      "owner": "engine",
+      "priority": "P0",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "world",
+      "title": "Procedural world builder (ground, roads, props, colliders)",
+      "owner": "env",
+      "priority": "P0",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "cockpit",
+      "title": "Cockpit interior: steering wheel + dashboard gauges",
+      "owner": "env",
+      "priority": "P0",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "themes",
+      "title": "10 environment themes, lighting, sky, shadows",
+      "owner": "env",
+      "priority": "P2",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "assets",
+      "title": "Free 3D asset search + licence verification",
+      "owner": "env",
+      "priority": "P3",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "levels",
+      "title": "10 level definitions (5 race, 5 parking)",
+      "owner": "levels",
+      "priority": "P1",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "runtime",
+      "title": "Checkpoints, parking detection, scoring, fail conditions",
+      "owner": "levels",
+      "priority": "P1",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "ui-menus",
+      "title": "Main menu, level select, settings",
+      "owner": "ui",
+      "priority": "P0",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "hud",
+      "title": "HUD: speedometer, gear, timer, score, checkpoints, parking assist",
+      "owner": "ui",
+      "priority": "P1",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "pause-results",
+      "title": "Pause + completion screens, progression",
+      "owner": "ui",
+      "priority": "P1",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "devpanel",
+      "title": "Developer mode panel (protected)",
+      "owner": "ui",
+      "priority": "P1",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "backend",
+      "title": "Node API + SQLite schema/indexes",
+      "owner": "backend",
+      "priority": "P1",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "api-client",
+      "title": "Client API with offline fallback",
+      "owner": "backend",
+      "priority": "P1",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "cloud-sync",
+      "title": "Optional Supabase mirror (user chose option A) + SQL migration",
+      "owner": "backend",
+      "priority": "P3",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "e2e-suite",
+      "title": "Playwright suite (startup, controls, race, parking, persistence, dev tools)",
+      "owner": "qa",
+      "priority": "P1",
+      "status": "in_progress",
+      "evidence": ""
+    },
+    {
+      "id": "integration",
+      "title": "Integrated playable build (M3)",
+      "owner": "pm",
+      "priority": "P0",
+      "status": "todo",
+      "evidence": ""
+    },
+    {
+      "id": "all-levels-play",
+      "title": "All 10 levels load and render in browser",
+      "owner": "pm",
+      "priority": "P1",
+      "status": "todo",
+      "evidence": ""
+    },
+    {
+      "id": "dashboard",
+      "title": "Project monitoring dashboard",
+      "owner": "pm",
+      "priority": "P1",
+      "status": "done",
+      "evidence": "Served at /dashboard; screenshot artifacts/screenshots/m2-dashboard.png",
+      "updatedAt": "2026-12-22T15:23:12.122Z"
+    },
+    {
+      "id": "unit-tests-green",
+      "title": "Unit tests passing",
+      "owner": "qa",
+      "priority": "P1",
+      "status": "todo",
+      "evidence": ""
+    },
+    {
+      "id": "e2e-green",
+      "title": "E2E tests passing in headless Chromium",
+      "owner": "qa",
+      "priority": "P1",
+      "status": "todo",
+      "evidence": ""
+    },
+    {
+      "id": "prod-build",
+      "title": "Production build with dev tools stripped",
+      "owner": "pm",
+      "priority": "P1",
+      "status": "todo",
+      "evidence": ""
+    },
+    {
+      "id": "final-report",
+      "title": "Final QA report, screenshots, delivery",
+      "owner": "pm",
+      "priority": "P0",
+      "status": "todo",
+      "evidence": ""
+    }
+  ],
+  "build": {
+    "status": "unknown",
+    "detail": "not built yet",
+    "at": "2026-12-22T15:08:42Z"
+  },
+  "tests": {
+    "unit": null,
+    "e2e": null
+  },
+  "screenshots": [
+    {
+      "file": "artifacts/screenshots/m2-dashboard.png",
+      "caption": "m2 dashboard",
+      "mtime": "2026-12-22T15:23:00.948Z"
+    }
+  ],
+  "demo": {
+    "url": "",
+    "instructions": "npm install && npm run dev → http://localhost:5173 (dev tools: add ?dev=1)"
+  },
+  "reports": [
+    {
+      "at": "2026-12-22T15:20:14.997112Z",
+      "milestone": 2,
+      "summary": "Session restart interrupted all six agents at ~min 10; partial work preserved on disk (Vehicle.ts, server db/store/validate, UI helpers, Playwright config). All agents resumed. User chose Supabase option A: SQLite stays source of truth, optional server-side mirror added to backend scope.",
+      "next": "Agents finish modules; PM integrates first playable cockpit build (M3)."
+    },
+    {
+      "at": "2026-12-22T15:14:00Z",
+      "milestone": 1,
+      "summary": "Scaffold, contracts (types.ts, contracts.ts), level catalog, Vite/TS config, Playwright Chromium installed. Six specialist agents launched in parallel with explicit file ownership.",
+      "next": "Engine, environment, levels, UI, backend in parallel; PM builds dashboard and prepares integration."
+    }
+  ]
+}
