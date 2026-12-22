@@ -1,3 +1,5 @@
+> **🛑 Agents: read [AGENTS.md](AGENTS.md) before doing anything else.** It holds the standing order to keep this project live on Vercel (`npm run deploy:vercel`).
+
 # Racing & Parking Simulator
 
 A browser-based 3D racing and parking game with a **first-person cockpit view only** (windshield, steering wheel, live dashboard gauges). It has ten levels: five races and five parking challenges. Physics are realistic-arcade (Rapier ray-cast vehicle), progress is saved in SQLite, and there is a protected developer mode.

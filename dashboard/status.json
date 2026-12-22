@@ -2,98 +2,98 @@
   "project": "Racing & Parking Simulator",
   "startedAt": "2026-12-22T15:08:42Z",
   "deadlineMinutes": 60,
-  "updatedAt": "2026-12-22T15:53:24.550Z",
+  "updatedAt": "2026-12-22T16:02:52.027Z",
   "currentMilestone": 7,
   "milestones": [
     {
       "id": 1,
       "name": "Setup, repo, deps, architecture",
-      "window": "0\u20135 min",
+      "window": "0–5 min",
       "status": "done"
     },
     {
       "id": 2,
       "name": "Parallel development: engine, environment, levels, UI, backend",
-      "window": "5\u201315 min",
+      "window": "5–15 min",
       "status": "done"
     },
     {
       "id": 3,
       "name": "First integrated playable cockpit demo",
-      "window": "15\u201325 min",
+      "window": "15–25 min",
       "status": "done"
     },
     {
       "id": 4,
       "name": "All ten levels",
-      "window": "25\u201338 min",
+      "window": "25–38 min",
       "status": "done"
     },
     {
       "id": 5,
       "name": "Developer mode, scoring, database, polish",
-      "window": "38\u201348 min",
+      "window": "38–48 min",
       "status": "done"
     },
     {
       "id": 6,
       "name": "Automated testing, bug fixing, optimisation",
-      "window": "48\u201356 min",
+      "window": "48–56 min",
       "status": "done"
     },
     {
       "id": 7,
       "name": "Final build, demo, screenshots, report",
-      "window": "56\u201360 min",
+      "window": "56–60 min",
       "status": "done"
     }
   ],
   "agents": [
     {
       "id": "pm",
-      "name": "Agent 1 \u2013 Project Manager / Architect",
+      "name": "Agent 1 – Project Manager / Architect",
       "status": "done",
       "currentTask": "Final build, QA report and delivery",
       "updatedAt": "2026-12-22T15:53:21.404Z"
     },
     {
       "id": "engine",
-      "name": "Agent 2 \u2013 Game Engine Developer",
+      "name": "Agent 2 – Game Engine Developer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.927Z"
     },
     {
       "id": "env",
-      "name": "Agent 3 \u2013 3D Environment & Asset Specialist",
+      "name": "Agent 3 – 3D Environment & Asset Specialist",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.943Z"
     },
     {
       "id": "levels",
-      "name": "Agent 4 \u2013 Level Designer",
+      "name": "Agent 4 – Level Designer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.960Z"
     },
     {
       "id": "ui",
-      "name": "Agent 5 \u2013 UI/UX Developer",
+      "name": "Agent 5 – UI/UX Developer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.977Z"
     },
     {
       "id": "backend",
-      "name": "Agent 6 \u2013 Backend Engineer",
+      "name": "Agent 6 – Backend Engineer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:29.993Z"
     },
     {
       "id": "qa",
-      "name": "Agent 7 \u2013 QA Engineer",
+      "name": "Agent 7 – QA Engineer",
       "status": "done",
       "currentTask": "Delivered; report received",
       "updatedAt": "2026-12-22T15:33:30.010Z"
@@ -332,6 +332,15 @@
       "status": "done",
       "evidence": "README.md, docs/QA_REPORT.md, screenshots, Islo previews published",
       "updatedAt": "2026-12-22T15:53:21.387Z"
+    },
+    {
+      "id": "vercel-deploy",
+      "title": "Production deployment on Vercel (AGENTS.md §1)",
+      "owner": "pm",
+      "priority": "P0",
+      "status": "done",
+      "evidence": "https://express-flint-0m5yk9m.tmp.now (temporary, bec7c7a+dirty)",
+      "updatedAt": "2026-12-22T16:02:52.027Z"
     }
   ],
   "build": {
@@ -757,10 +766,16 @@
   ],
   "demo": {
     "url": "https://6olpusjpbnn9z8xq2by4bp50l.fr-1.share.islo.dev",
-    "instructions": "Islo preview (org members). Local: npm run dev \u2192 http://localhost:5173 (?dev=1 for developer mode, ?quality=low for slow machines); npm run build && npm start \u2192 :3001",
+    "instructions": "Islo preview (org members). Local: npm run dev → http://localhost:5173 (?dev=1 for developer mode, ?quality=low for slow machines); npm run build && npm start → :3001",
     "devUrl": "https://9dqykgrc5wmqpflge2md0kn69.fr-1.share.islo.dev/?dev=1"
   },
   "reports": [
+    {
+      "at": "2026-12-22T16:02:52.027Z",
+      "milestone": 7,
+      "summary": "LIVE ON VERCEL (temporary): https://express-flint-0m5yk9m.tmp.now. Commit bec7c7a+dirty. Checks: typecheck:ok, unit:ok, build:ok, prod-guard:ok, live:200.",
+      "next": "Owner: claim the deployment into your Vercel account: https://vercel.com/claim-deployment?code=0f903c9d-5485-4fe1-aa28-7c1b886979fe"
+    },
     {
       "at": "2026-12-22T15:53:21.464Z",
       "milestone": 8,
@@ -770,7 +785,7 @@
     {
       "at": "2026-12-22T15:33:30.075Z",
       "milestone": 4,
-      "summary": "First integrated playable cockpit build: level 1 loads and drives in headless Chromium. Fixed slow-motion physics on low-FPS renderers (substep cap 5\u219230, real FPS counter). 34/34 unit tests green.",
+      "summary": "First integrated playable cockpit build: level 1 loads and drives in headless Chromium. Fixed slow-motion physics on low-FPS renderers (substep cap 5→30, real FPS counter). 34/34 unit tests green.",
       "next": "Run full E2E suite, screenshot all 10 levels, production build with dev tools stripped."
     },
     {
@@ -785,5 +800,23 @@
       "summary": "Scaffold, contracts (types.ts, contracts.ts), level catalog, Vite/TS config, Playwright Chromium installed. Six specialist agents launched in parallel with explicit file ownership.",
       "next": "Engine, environment, levels, UI, backend in parallel; PM builds dashboard and prepares integration."
     }
-  ]
+  ],
+  "deployment": {
+    "provider": "vercel",
+    "status": "live",
+    "mode": "temporary",
+    "url": "https://express-flint-0m5yk9m.tmp.now",
+    "claimUrl": "https://vercel.com/claim-deployment?code=0f903c9d-5485-4fe1-aa28-7c1b886979fe",
+    "project": null,
+    "commit": "bec7c7a+dirty",
+    "checks": [
+      "typecheck:ok",
+      "unit:ok",
+      "build:ok",
+      "prod-guard:ok",
+      "live:200"
+    ],
+    "notes": "Static game on Vercel; /api not deployed, so the client runs in offline mode (localStorage).",
+    "at": "2026-12-22T16:02:52.027Z"
+  }
 }

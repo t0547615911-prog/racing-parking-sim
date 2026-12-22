@@ -4,3 +4,4 @@ data/
 artifacts/test-results/
 artifacts/playwright-report/
 .env*
+.vercel
