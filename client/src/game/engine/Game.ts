@@ -3,6 +3,7 @@
  * Implements GameController (types.ts). No React here.
  */
 import * as THREE from 'three';
+import { DEV_TOOLS_AVAILABLE } from '../../devtools/flags';
 import RAPIER from '@dimforge/rapier3d-compat';
 import type {
   ControlPreferences,
@@ -108,13 +109,11 @@ export class Game implements GameController {
     this.input.onPause = () => {
       if (this.started && !this.paused && !this.finished) this.options.callbacks.onPauseRequest();
     };
-    if (options.devMode) {
+    // DEV_TOOLS_AVAILABLE is a compile-time constant: false in production builds, so this
+    // whole branch (and makeDevControls) is dead-code-eliminated from the shipped bundle.
+    if (DEV_TOOLS_AVAILABLE && options.devMode) {
       this.dev = this.makeDevControls();
-      try {
-        (window as any).__RPS__ = { game: this, getSnapshot: () => this.getSnapshot() };
-      } catch {
-        /* ignore */
-      }
+      // window.__RPS__ is exposed by the UI only while developer mode is actually active (?dev=1 / Ctrl+Shift+D).
     }
   }
 
@@ -128,7 +127,7 @@ export class Game implements GameController {
     renderer.toneMappingExposure = 1.0;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.shadowMap.enabled = q !== 'low';
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, PIXEL_RATIO_CAP[q]));
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
@@ -376,7 +375,7 @@ export class Game implements GameController {
       this.renderer.dispose();
       this.renderer = null;
     }
-    if (this.options.devMode) {
+    if (DEV_TOOLS_AVAILABLE && this.options.devMode) {
       try {
         const w = window as any;
         if (w.__RPS__ && w.__RPS__.game === this) delete w.__RPS__;

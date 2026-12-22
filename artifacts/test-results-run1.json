@@ -1,0 +1,1814 @@
+{
+  "config": {
+    "argv": [
+      "/usr/bin/node",
+      "/workspace/racing-parking-sim/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/workspace/racing-parking-sim/playwright.config.ts",
+    "rootDir": "/workspace/racing-parking-sim/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/workspace/racing-parking-sim/artifacts/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/workspace/racing-parking-sim/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/workspace/racing-parking-sim/artifacts/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/workspace/racing-parking-sim/tests/e2e",
+        "snapshotDir": "/workspace/racing-parking-sim/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 120000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5173",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screenshot": "only-on-failure",
+          "trace": "off",
+          "video": "off",
+          "actionTimeout": 15000,
+          "navigationTimeout": 60000,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "launchOptions": {
+            "args": [
+              "--use-angle=swiftshader",
+              "--enable-unsafe-swiftshader",
+              "--ignore-gpu-blocklist",
+              "--enable-webgl"
+            ]
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "artifacts/test-results.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "artifacts/playwright-report",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "controls.spec.ts",
+      "file": "controls.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "@controls level 1",
+          "file": "controls.spec.ts",
+          "line": 7,
+          "column": 6,
+          "specs": [
+            {
+              "title": "W accelerates: HUD speed and snapshot speed > 10 km/h",
+              "ok": true,
+              "tags": [
+                "controls"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28514,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:33:30.786Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b018fb422dd9cd1fd1e5-7954f998799b208be757",
+              "file": "controls.spec.ts",
+              "line": 12,
+              "column": 3
+            },
+            {
+              "title": "S brakes while moving, then reverses from standstill",
+              "ok": true,
+              "tags": [
+                "controls"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "reverse-gear",
+                      "description": "gear while reversing: R"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28895,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:33:59.350Z",
+                      "annotations": [
+                        {
+                          "type": "reverse-gear",
+                          "description": "gear while reversing: R"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b018fb422dd9cd1fd1e5-af37cd887841667b95de",
+              "file": "controls.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "A and D steer with opposite yaw changes",
+              "ok": true,
+              "tags": [
+                "controls"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "yaw-delta",
+                      "description": "A: 0.300 rad, D: -0.275 rad"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 26377,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:34:28.249Z",
+                      "annotations": [
+                        {
+                          "type": "yaw-delta",
+                          "description": "A: 0.300 rad, D: -0.275 rad"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b018fb422dd9cd1fd1e5-63967efb9b18daa7bc17",
+              "file": "controls.spec.ts",
+              "line": 39,
+              "column": 3
+            },
+            {
+              "title": "Space engages handbrake",
+              "ok": true,
+              "tags": [
+                "controls"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 19163,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:34:54.629Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b018fb422dd9cd1fd1e5-925b6060a0c15666543e",
+              "file": "controls.spec.ts",
+              "line": 68,
+              "column": 3
+            },
+            {
+              "title": "R resets the car near the start",
+              "ok": true,
+              "tags": [
+                "controls"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20832,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:35:13.794Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b018fb422dd9cd1fd1e5-c34555d521e82724aa46",
+              "file": "controls.spec.ts",
+              "line": 75,
+              "column": 3
+            },
+            {
+              "title": "Esc pauses (pause-menu), Resume hides it and simulation stops while paused",
+              "ok": false,
+              "tags": [
+                "controls"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 29771,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('pause-menu')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('pause-menu') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pause-menu')\u001b[22m\n",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('pause-menu')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('pause-menu') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pause-menu')\u001b[22m\n\n    at /workspace/racing-parking-sim/tests/e2e/controls.spec.ts:88:50",
+                        "location": {
+                          "file": "/workspace/racing-parking-sim/tests/e2e/controls.spec.ts",
+                          "column": 50,
+                          "line": 88
+                        },
+                        "snippet": " \u001b[90m 86 |\u001b[39m   test(\u001b[32m'Esc pauses (pause-menu), Resume hides it and simulation stops while paused'\u001b[39m\u001b[33m,\u001b[39m \u001b[36masync\u001b[39m ({ page\u001b[33m,\u001b[39m errors }) \u001b[33m=>\u001b[39m {\n \u001b[90m 87 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mkeyboard\u001b[33m.\u001b[39mpress(\u001b[32m'Escape'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 88 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'pause-menu'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                  \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 89 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'btn-restart'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 90 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'btn-quit'\u001b[39m))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m 91 |\u001b[39m     \u001b[36mconst\u001b[39m t1 \u001b[33m=\u001b[39m (\u001b[36mawait\u001b[39m snap(page))\u001b[33m.\u001b[39mobjective\u001b[33m.\u001b[39melapsed\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/racing-parking-sim/tests/e2e/controls.spec.ts",
+                            "column": 50,
+                            "line": 88
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('pause-menu')\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('pause-menu') with timeout 15000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('pause-menu')\u001b[22m\n\n\n  86 |   test('Esc pauses (pause-menu), Resume hides it and simulation stops while paused', async ({ page, errors }) => {\n  87 |     await page.keyboard.press('Escape');\n> 88 |     await expect(page.getByTestId('pause-menu')).toBeVisible();\n     |                                                  ^\n  89 |     await expect(page.getByTestId('btn-restart')).toBeVisible();\n  90 |     await expect(page.getByTestId('btn-quit')).toBeVisible();\n  91 |     const t1 = (await snap(page)).objective.elapsed;\n    at /workspace/racing-parking-sim/tests/e2e/controls.spec.ts:88:50"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:35:34.628Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/workspace/racing-parking-sim/artifacts/test-results/controls--controls-level-1-bc1fe-mulation-stops-while-paused-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/racing-parking-sim/tests/e2e/controls.spec.ts",
+                        "column": 50,
+                        "line": 88
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "b018fb422dd9cd1fd1e5-65142f630f8769372472",
+              "file": "controls.spec.ts",
+              "line": 86,
+              "column": 3
+            },
+            {
+              "title": "cockpit-only camera: single canvas, no camera-switch controls",
+              "ok": true,
+              "tags": [
+                "controls"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "cockpit-check",
+                      "description": "single canvas; no camera testids/buttons; C/V keys inert (compare screenshots controls-cockpit-view-*)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 27735,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:36:07.725Z",
+                      "annotations": [
+                        {
+                          "type": "cockpit-check",
+                          "description": "single canvas; no camera testids/buttons; C/V keys inert (compare screenshots controls-cockpit-view-*)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b018fb422dd9cd1fd1e5-9996b154151811adab03",
+              "file": "controls.spec.ts",
+              "line": 102,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "devtools.spec.ts",
+      "file": "devtools.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "@devtools",
+          "file": "devtools.spec.ts",
+          "line": 17,
+          "column": 6,
+          "specs": [
+            {
+              "title": "no dev panel or __RPS__ without ?dev=1",
+              "ok": false,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 20542,
+                      "error": {
+                        "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"undefined\"\u001b[39m\nReceived: \u001b[31m\"object\"\u001b[39m",
+                        "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"undefined\"\u001b[39m\nReceived: \u001b[31m\"object\"\u001b[39m\n    at /workspace/racing-parking-sim/tests/e2e/devtools.spec.ts:25:71",
+                        "location": {
+                          "file": "/workspace/racing-parking-sim/tests/e2e/devtools.spec.ts",
+                          "column": 71,
+                          "line": 25
+                        },
+                        "snippet": " \u001b[90m 23 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'dev-panel'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 24 |\u001b[39m     \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mlocator(\u001b[32m'[data-testid^=\"dev-\"]'\u001b[39m))\u001b[33m.\u001b[39mtoHaveCount(\u001b[35m0\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 25 |\u001b[39m     expect(\u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mevaluate(() \u001b[33m=>\u001b[39m \u001b[36mtypeof\u001b[39m (window \u001b[36mas\u001b[39m any)\u001b[33m.\u001b[39m__RPS__))\u001b[33m.\u001b[39mtoBe(\u001b[32m'undefined'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                       \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 26 |\u001b[39m     expectNoPageErrors(errors)\u001b[33m;\u001b[39m\n \u001b[90m 27 |\u001b[39m   })\u001b[33m;\u001b[39m\n \u001b[90m 28 |\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/racing-parking-sim/tests/e2e/devtools.spec.ts",
+                            "column": 71,
+                            "line": 25
+                          },
+                          "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"undefined\"\u001b[39m\nReceived: \u001b[31m\"object\"\u001b[39m\n\n  23 |     await expect(page.getByTestId('dev-panel')).toHaveCount(0);\n  24 |     await expect(page.locator('[data-testid^=\"dev-\"]')).toHaveCount(0);\n> 25 |     expect(await page.evaluate(() => typeof (window as any).__RPS__)).toBe('undefined');\n     |                                                                       ^\n  26 |     expectNoPageErrors(errors);\n  27 |   });\n  28 |\n    at /workspace/racing-parking-sim/tests/e2e/devtools.spec.ts:25:71"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:36:35.512Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/workspace/racing-parking-sim/artifacts/test-results/devtools--devtools-no-dev-panel-or-RPS-without-dev-1-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/racing-parking-sim/tests/e2e/devtools.spec.ts",
+                        "column": 71,
+                        "line": 25
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "08e3d815c4fb041400f3-3f50dcb02b0ebefc6f59",
+              "file": "devtools.spec.ts",
+              "line": 18,
+              "column": 3
+            },
+            {
+              "title": "dev panel visible with live coords / speed / fps",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25050,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:36:58.242Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e3d815c4fb041400f3-bda153f3ea6dfac2ac4b",
+              "file": "devtools.spec.ts",
+              "line": 29,
+              "column": 3
+            },
+            {
+              "title": "physics debug toggle works without errors",
+              "ok": false,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 38462,
+                      "error": {
+                        "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('dev-toggle-physics-debug')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled aria-pressed=\"true\" class=\"dev-btn active\" data-testid=\"dev-toggle-physics-debug\">Physics debug ON</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n",
+                        "stack": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('dev-toggle-physics-debug')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled aria-pressed=\"true\" class=\"dev-btn active\" data-testid=\"dev-toggle-physics-debug\">Physics debug ON</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n    at /workspace/racing-parking-sim/tests/e2e/devtools.spec.ts:46:56",
+                        "location": {
+                          "file": "/workspace/racing-parking-sim/tests/e2e/devtools.spec.ts",
+                          "column": 56,
+                          "line": 46
+                        },
+                        "snippet": " \u001b[90m 44 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mwaitForTimeout(\u001b[35m1_000\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m// render a few frames with debug lines\u001b[39m\n \u001b[90m 45 |\u001b[39m     \u001b[36mawait\u001b[39m shot(page\u001b[33m,\u001b[39m \u001b[32m'devtools-physics-debug'\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 46 |\u001b[39m     \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByTestId(\u001b[32m'dev-toggle-physics-debug'\u001b[39m)\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 47 |\u001b[39m     \u001b[36mawait\u001b[39m expect\u001b[33m.\u001b[39mpoll(\u001b[36masync\u001b[39m () \u001b[33m=>\u001b[39m (\u001b[36mawait\u001b[39m snap(page))\u001b[33m.\u001b[39mdebug\u001b[33m.\u001b[39mphysicsDebug)\u001b[33m.\u001b[39mtoBe(before)\u001b[33m;\u001b[39m\n \u001b[90m 48 |\u001b[39m     expectNoPageErrors(errors)\u001b[33m;\u001b[39m\n \u001b[90m 49 |\u001b[39m   })\u001b[33m;\u001b[39m"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/workspace/racing-parking-sim/tests/e2e/devtools.spec.ts",
+                            "column": 56,
+                            "line": 46
+                          },
+                          "message": "TimeoutError: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByTestId('dev-toggle-physics-debug')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled aria-pressed=\"true\" class=\"dev-btn active\" data-testid=\"dev-toggle-physics-debug\">Physics debug ON</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not enabled\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    29 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not enabled\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n\n\n  44 |     await page.waitForTimeout(1_000); // render a few frames with debug lines\n  45 |     await shot(page, 'devtools-physics-debug');\n> 46 |     await page.getByTestId('dev-toggle-physics-debug').click();\n     |                                                        ^\n  47 |     await expect.poll(async () => (await snap(page)).debug.physicsDebug).toBe(before);\n  48 |     expectNoPageErrors(errors);\n  49 |   });\n    at /workspace/racing-parking-sim/tests/e2e/devtools.spec.ts:46:56"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:37:23.341Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "/workspace/racing-parking-sim/artifacts/test-results/devtools--devtools-physics-debug-toggle-works-without-errors-chromium/test-failed-1.png"
+                        },
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/workspace/racing-parking-sim/artifacts/test-results/devtools--devtools-physics-debug-toggle-works-without-errors-chromium/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/workspace/racing-parking-sim/tests/e2e/devtools.spec.ts",
+                        "column": 56,
+                        "line": 46
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "08e3d815c4fb041400f3-6c5e4df821f6a5684231",
+              "file": "devtools.spec.ts",
+              "line": 39,
+              "column": 3
+            },
+            {
+              "title": "next / prev level switch levels",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 28386,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:38:02.060Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e3d815c4fb041400f3-0f572ddb05863e477651",
+              "file": "devtools.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "reset vehicle and reset level",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 34073,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:38:30.497Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e3d815c4fb041400f3-480ee7395dd1ac5ae36c",
+              "file": "devtools.spec.ts",
+              "line": 63,
+              "column": 3
+            },
+            {
+              "title": "dev-complete-level completes the level",
+              "ok": true,
+              "tags": [
+                "devtools"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 19874,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:39:04.572Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "08e3d815c4fb041400f3-11917199a85bb29c90cb",
+              "file": "devtools.spec.ts",
+              "line": 82,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "levels.spec.ts",
+      "file": "levels.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "@levels level 01 beginner-city-race loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=104 triangles=14920 bodies=2"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 24004,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:39:24.468Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=104 triangles=14920 bodies=2"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-931cffc768dabceac465",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "@levels level 02 urban-speed-challenge loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=104 triangles=13422 bodies=2"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25435,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:39:48.474Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=104 triangles=13422 bodies=2"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-eb552400374f60131b98",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "@levels level 03 sharp-corner-challenge loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=151 triangles=42838 bodies=2"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 26189,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:40:13.924Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=151 triangles=42838 bodies=2"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-db1745f8c8214d2d5239",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "@levels level 04 traffic-obstacle-race loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=122 triangles=14598 bodies=14"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23862,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:40:40.115Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=122 triangles=14598 bodies=14"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-6979fb137e1b9a0c9464",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "@levels level 05 championship-challenge loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=156 triangles=20422 bodies=5"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 21509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:41:03.980Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=156 triangles=20422 bodies=5"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "browser-errors.json",
+                      "contentType": "application/json",
+                      "body": "ewogICJwYWdlRXJyb3JzIjogW10sCiAgImNvbnNvbGVFcnJvcnMiOiBbCiAgICAiVEhSRUUuV2ViR0xQcm9ncmFtOiBTaGFkZXIgRXJyb3IgMCAtIFZBTElEQVRFX1NUQVRVUyBmYWxzZVxuXG5NYXRlcmlhbCBOYW1lOiBcbk1hdGVyaWFsIFR5cGU6IFNoYWRlck1hdGVyaWFsXG5cblByb2dyYW0gSW5mbyBMb2c6IFZlcnRleCBzaGFkZXIgaXMgbm90IGNvbXBpbGVkLlxuVkVSVEVYXG5cbkVSUk9SOiAwOjc3OiAnfScgOiB1bmV4cGVjdGVkIHRva2VuIGFmdGVyIGNvbmRpdGlvbmFsIGV4cHJlc3Npb25cbldBUk5JTkc6IDA6Nzc6ICcnIDogdW5leHBlY3RlZCBlbmQgb2YgZmlsZSBmb3VuZCBpbiBkaXJlY3RpdmVcbkVSUk9SOiAwOjc3OiAnJyA6IHN5bnRheCBlcnJvclxuXG4gIDcyOiB2YXJ5aW5nIHZlYzMgdkRpcjsgdm9pZCBtYWluKCl7IHZEaXIgPSBwb3NpdGlvbjsgdmVjNCB2ID0gdmlld01hdHJpeCAqIHZlYzQocG9zaXRpb24sIDAuMCk7IGdsX1Bvc2l0aW9uID0gcHJvamVjdGlvbk1hdHJpeCAqIHZlYzQodi54eXosIDEuMCk7IFxuICA3MzogI2lmZGVmIFVTRV9SRVZFUlNFRF9ERVBUSF9CVUZGRVJcbiAgNzQ6ICAgZ2xfUG9zaXRpb24ueiA9IDAuMDtcbiAgNzU6ICNlbHNlXG4gIDc2OiAgIGdsX1Bvc2l0aW9uLnogPSBnbF9Qb3NpdGlvbi53O1xuPiA3NzogI2VuZGlmIH1cbiIKICBdCn0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-3322b23959bbec457180",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "@levels level 06 basic-straight-parking loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "0 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=68 triangles=54322 bodies=2"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:41:25.493Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "0 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=68 triangles=54322 bodies=2"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-c438bacb959757464cf7",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "@levels level 07 parallel-parking loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "0 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=63 triangles=13080 bodies=2"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 23267,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:41:49.256Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "0 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=63 triangles=13080 bodies=2"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-c3de06f3bfdf59d4bc3f",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "@levels level 08 underground-parking-garage loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=53 triangles=26956 bodies=2"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 22486,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:42:12.528Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=53 triangles=26956 bodies=2"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-8c5a5e7c87bc5ead2e12",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "@levels level 09 precision-parking-challenge loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=62 triangles=45402 bodies=2"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 20726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:42:35.016Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "1 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=62 triangles=45402 bodies=2"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-59ee3f0e266992088f8b",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        },
+        {
+          "title": "@levels level 10 ultimate-parking-challenge loads and renders",
+          "ok": true,
+          "tags": [
+            "levels"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "fps-software",
+                  "description": "0 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=61 triangles=10928 bodies=15"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 25606,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:42:55.744Z",
+                  "annotations": [
+                    {
+                      "type": "fps-software",
+                      "description": "0 fps (SwiftShader software WebGL, 2 vCPU — NOT representative of GPU hardware); drawCalls=61 triangles=10928 bodies=15"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "eb9283875ab7c8f7bd3b-58139a0207c5ff0cc393",
+          "file": "levels.spec.ts",
+          "line": 5,
+          "column": 3
+        }
+      ]
+    },
+    {
+      "title": "parking.spec.ts",
+      "file": "parking.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "@parking level 6 basic-straight-parking",
+          "file": "parking.spec.ts",
+          "line": 12,
+          "column": 8,
+          "specs": [
+            {
+              "title": "not completed at start; auto-park completes via normal detection",
+              "ok": true,
+              "tags": [
+                "parking"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "park-to-complete",
+                      "description": "8.25 s wall clock (holdSeconds≈2)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 37598,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:43:21.359Z",
+                      "annotations": [
+                        {
+                          "type": "park-to-complete",
+                          "description": "8.25 s wall clock (holdSeconds≈2)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b9210aa08a9e80ab183c-cf3c3b99ced5bf553904",
+              "file": "parking.spec.ts",
+              "line": 13,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "@parking level 9 precision-parking-challenge",
+          "file": "parking.spec.ts",
+          "line": 12,
+          "column": 8,
+          "specs": [
+            {
+              "title": "not completed at start; auto-park completes via normal detection",
+              "ok": true,
+              "tags": [
+                "parking"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [
+                    {
+                      "type": "park-to-complete",
+                      "description": "9.55 s wall clock (holdSeconds≈3)"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 36006,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:43:58.960Z",
+                      "annotations": [
+                        {
+                          "type": "park-to-complete",
+                          "description": "9.55 s wall clock (holdSeconds≈3)"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b9210aa08a9e80ab183c-b50325b019affb9c0e59",
+              "file": "parking.spec.ts",
+              "line": 13,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "persistence.spec.ts",
+      "file": "persistence.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "@persistence",
+          "file": "persistence.spec.ts",
+          "line": 18,
+          "column": 6,
+          "specs": [
+            {
+              "title": "completing level 1 is saved to the API and shown after reload",
+              "ok": true,
+              "tags": [
+                "persistence"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 30469,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:44:34.974Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5ef73a4e2a1baaea746-043107df7fc67b96d609",
+              "file": "persistence.spec.ts",
+              "line": 19,
+              "column": 3
+            },
+            {
+              "title": "settings (quality, sound) persist across reload and via GET /api/settings",
+              "ok": true,
+              "tags": [
+                "persistence"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10672,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:45:05.455Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "a5ef73a4e2a1baaea746-f8caf1f404a373fcf4c7",
+              "file": "persistence.spec.ts",
+              "line": 46,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "prod-build.spec.ts",
+      "file": "prod-build.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "@prod-build production bundle contains no developer tools",
+          "ok": true,
+          "tags": [
+            "prod-build"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "__RPS__ in dist",
+                  "description": "absent"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1920,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:45:16.133Z",
+                  "annotations": [
+                    {
+                      "type": "__RPS__ in dist",
+                      "description": "absent"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "60b734a4eb048d409378-b93808911d5836ddf167",
+          "file": "prod-build.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "race.spec.ts",
+      "file": "race.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "@race level 1",
+          "file": "race.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "checkpoint HUD starts at 0/n and real detection advances it",
+              "ok": true,
+              "tags": [
+                "race"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 25301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:45:18.072Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "65aeadf9d9cdbc106077-9557c0dddbdbdb0052af",
+              "file": "race.spec.ts",
+              "line": 9,
+              "column": 3
+            },
+            {
+              "title": "dev-win-race shows completion-screen completed",
+              "ok": true,
+              "tags": [
+                "race"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 24238,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:45:43.375Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "65aeadf9d9cdbc106077-4f24bae58c5f3bd02da7",
+              "file": "race.spec.ts",
+              "line": 28,
+              "column": 3
+            },
+            {
+              "title": "time-out fails the race",
+              "ok": true,
+              "tags": [
+                "race"
+              ],
+              "tests": [
+                {
+                  "timeout": 330000,
+                  "annotations": [
+                    {
+                      "type": "time-limit",
+                      "description": "90 s"
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 224578,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:46:07.616Z",
+                      "annotations": [
+                        {
+                          "type": "time-limit",
+                          "description": "90 s"
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "65aeadf9d9cdbc106077-f1a57fd5056b37daadef",
+              "file": "race.spec.ts",
+              "line": 43,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "startup.spec.ts",
+      "file": "startup.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "@startup",
+          "file": "startup.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "main menu renders with title and no uncaught errors",
+              "ok": true,
+              "tags": [
+                "startup"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10260,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:49:52.207Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d5cd95b3f2ad7194fa4-2530ce81c918e68100a7",
+              "file": "startup.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "no WebGL canvas until a level starts",
+              "ok": true,
+              "tags": [
+                "startup"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 20207,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:50:02.471Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d5cd95b3f2ad7194fa4-1f087098243604cb88ca",
+              "file": "startup.spec.ts",
+              "line": 20,
+              "column": 3
+            },
+            {
+              "title": "backend health endpoint",
+              "ok": true,
+              "tags": [
+                "startup"
+              ],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2384,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T15:50:22.680Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "9d5cd95b3f2ad7194fa4-77da11680f798a36a16e",
+              "file": "startup.spec.ts",
+              "line": 41,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "webgl-sanity.spec.ts",
+      "file": "webgl-sanity.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "@harness WebGL2 is available in headless Chromium with SwiftShader flags",
+          "ok": true,
+          "tags": [
+            "harness"
+          ],
+          "tests": [
+            {
+              "timeout": 120000,
+              "annotations": [
+                {
+                  "type": "webgl-renderer",
+                  "description": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 60,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "[webgl-sanity] {\n  \"webgl2\": true,\n  \"version\": \"WebGL 2.0 (OpenGL ES 3.0 Chromium)\",\n  \"shadingLanguage\": \"WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)\",\n  \"vendor\": \"Google Inc. (Google)\",\n  \"renderer\": \"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)\",\n  \"maxTextureSize\": 8192,\n  \"pixel\": [\n    51,\n    153,\n    230,\n    255\n  ],\n  \"userAgent\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36\",\n  \"hardwareConcurrency\": 2\n}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T15:50:25.071Z",
+                  "annotations": [
+                    {
+                      "type": "webgl-renderer",
+                      "description": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "d1c7cdd0b54949edf445-d8b9961c354f5dd806fd",
+          "file": "webgl-sanity.spec.ts",
+          "line": 7,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T15:33:30.477Z",
+    "duration": 1014712.104,
+    "expected": 32,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  }
+}

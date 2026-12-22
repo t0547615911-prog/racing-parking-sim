@@ -297,7 +297,7 @@ export function buildWorld(level: LevelDefinition, ctx: WorldBuildContext): Buil
   // ---------------------------------------------------------------- renderer / env
   if (shadows) {
     renderer.shadowMap.enabled = true;
-    if (renderer.shadowMap.type === THREE.BasicShadowMap) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    if (renderer.shadowMap.type === THREE.BasicShadowMap) renderer.shadowMap.type = THREE.PCFShadowMap;
   }
   if (renderer.toneMapping === THREE.NoToneMapping) renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const env = roomEnv(renderer);

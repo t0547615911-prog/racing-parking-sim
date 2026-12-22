@@ -252,9 +252,12 @@ export default function App() {
   const togglePause = () => {
     const now = performance.now();
     if (now - lastPauseToggleRef.current < 200) return;
-    if (screenRef.current !== 'playing' || countdownRef.current) return;
+    if (screenRef.current !== 'playing') return;
     const g = gameRef.current;
     if (!g) return;
+    // Block only during the pre-GO countdown; once the level is running ("GO!" still
+    // on screen) the player must be able to pause.
+    if (countdownRef.current && g.getSnapshot()?.objective.status !== 'running') return;
     lastPauseToggleRef.current = now;
     if (pausedRef.current) {
       safe(() => g.resume());
@@ -349,6 +352,9 @@ export default function App() {
       getSnapshot: () => gameRef.current?.getSnapshot() ?? snapshotStore.get(),
       startLevel: (id: number) => startLevelRef.current(id),
       getScreen: () => screenRef.current,
+    };
+    return () => {
+      delete w.__RPS__;
     };
   }, [devActive, gameReady]);
 

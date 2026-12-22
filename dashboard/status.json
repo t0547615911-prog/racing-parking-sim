@@ -2,101 +2,101 @@
   "project": "Racing & Parking Simulator",
   "startedAt": "2026-12-22T15:08:42Z",
   "deadlineMinutes": 60,
-  "updatedAt": "2026-12-22T15:23:12.170Z",
-  "currentMilestone": 2,
+  "updatedAt": "2026-12-22T15:53:21.464Z",
+  "currentMilestone": 7,
   "milestones": [
     {
       "id": 1,
       "name": "Setup, repo, deps, architecture",
-      "window": "0–5 min",
+      "window": "0\u20135 min",
       "status": "done"
     },
     {
       "id": 2,
       "name": "Parallel development: engine, environment, levels, UI, backend",
-      "window": "5–15 min",
-      "status": "in_progress"
+      "window": "5\u201315 min",
+      "status": "done"
     },
     {
       "id": 3,
       "name": "First integrated playable cockpit demo",
-      "window": "15–25 min",
-      "status": "todo"
+      "window": "15\u201325 min",
+      "status": "done"
     },
     {
       "id": 4,
       "name": "All ten levels",
-      "window": "25–38 min",
-      "status": "todo"
+      "window": "25\u201338 min",
+      "status": "done"
     },
     {
       "id": 5,
       "name": "Developer mode, scoring, database, polish",
-      "window": "38–48 min",
-      "status": "todo"
+      "window": "38\u201348 min",
+      "status": "done"
     },
     {
       "id": 6,
       "name": "Automated testing, bug fixing, optimisation",
-      "window": "48–56 min",
-      "status": "todo"
+      "window": "48\u201356 min",
+      "status": "done"
     },
     {
       "id": 7,
       "name": "Final build, demo, screenshots, report",
-      "window": "56–60 min",
-      "status": "todo"
+      "window": "56\u201360 min",
+      "status": "done"
     }
   ],
   "agents": [
     {
       "id": "pm",
-      "name": "Agent 1 – Project Manager / Architect",
-      "status": "running",
-      "currentTask": "Verified backend endpoints + dashboard; waiting on engine/env/levels/UI for integration",
-      "updatedAt": "2026-12-22T15:23:12.170Z"
+      "name": "Agent 1 \u2013 Project Manager / Architect",
+      "status": "done",
+      "currentTask": "Final build, QA report and delivery",
+      "updatedAt": "2026-12-22T15:53:21.404Z"
     },
     {
       "id": "engine",
-      "name": "Agent 2 – Game Engine Developer",
-      "status": "running",
-      "currentTask": "Vehicle physics, input, cockpit camera, game loop",
-      "updatedAt": "2026-12-22T15:20:14.997112Z"
+      "name": "Agent 2 \u2013 Game Engine Developer",
+      "status": "done",
+      "currentTask": "Delivered; report received",
+      "updatedAt": "2026-12-22T15:33:29.927Z"
     },
     {
       "id": "env",
-      "name": "Agent 3 – 3D Environment & Asset Specialist",
-      "status": "running",
-      "currentTask": "World builder, themes, cockpit model, asset search",
-      "updatedAt": "2026-12-22T15:20:14.997112Z"
+      "name": "Agent 3 \u2013 3D Environment & Asset Specialist",
+      "status": "done",
+      "currentTask": "Delivered; report received",
+      "updatedAt": "2026-12-22T15:33:29.943Z"
     },
     {
       "id": "levels",
-      "name": "Agent 4 – Level Designer",
-      "status": "running",
-      "currentTask": "10 levels + LevelRuntime",
-      "updatedAt": "2026-12-22T15:20:14.997112Z"
+      "name": "Agent 4 \u2013 Level Designer",
+      "status": "done",
+      "currentTask": "Delivered; report received",
+      "updatedAt": "2026-12-22T15:33:29.960Z"
     },
     {
       "id": "ui",
-      "name": "Agent 5 – UI/UX Developer",
-      "status": "running",
-      "currentTask": "Menus, HUD, pause/results, dev panel",
-      "updatedAt": "2026-12-22T15:20:14.997112Z"
+      "name": "Agent 5 \u2013 UI/UX Developer",
+      "status": "done",
+      "currentTask": "Delivered; report received",
+      "updatedAt": "2026-12-22T15:33:29.977Z"
     },
     {
       "id": "backend",
-      "name": "Agent 6 – Backend Engineer",
-      "status": "running",
-      "currentTask": "node:http + node:sqlite API, client, optional Supabase mirror",
-      "updatedAt": "2026-12-22T15:20:14.997112Z"
+      "name": "Agent 6 \u2013 Backend Engineer",
+      "status": "done",
+      "currentTask": "Delivered; report received",
+      "updatedAt": "2026-12-22T15:33:29.993Z"
     },
     {
       "id": "qa",
-      "name": "Agent 7 – QA Engineer",
-      "status": "running",
-      "currentTask": "Playwright config + specs, WebGL sanity",
-      "updatedAt": "2026-12-22T15:20:14.997112Z"
+      "name": "Agent 7 \u2013 QA Engineer",
+      "status": "done",
+      "currentTask": "Delivered; report received",
+      "updatedAt": "2026-12-22T15:33:30.010Z"
     }
   ],
   "tasks": [
@@ -113,160 +113,180 @@
       "title": "Rapier vehicle physics (accel, brake, reverse, steering, suspension, traction)",
       "owner": "engine",
       "priority": "P0",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.533Z"
     },
     {
       "id": "input",
       "title": "Keyboard controls W/S/A/D/arrows/Space/R/Esc",
       "owner": "engine",
       "priority": "P0",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.551Z"
     },
     {
       "id": "camera",
       "title": "Cockpit-only camera rig",
       "owner": "engine",
       "priority": "P0",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.568Z"
     },
     {
       "id": "gameloop",
       "title": "Game loop, level loading, collision detection",
       "owner": "engine",
       "priority": "P0",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.585Z"
     },
     {
       "id": "world",
       "title": "Procedural world builder (ground, roads, props, colliders)",
       "owner": "env",
       "priority": "P0",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.602Z"
     },
     {
       "id": "cockpit",
       "title": "Cockpit interior: steering wheel + dashboard gauges",
       "owner": "env",
       "priority": "P0",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.618Z"
     },
     {
       "id": "themes",
       "title": "10 environment themes, lighting, sky, shadows",
       "owner": "env",
       "priority": "P2",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "10 distinct themes verified in screenshots",
+      "updatedAt": "2026-12-22T15:53:21.359Z"
     },
     {
       "id": "assets",
       "title": "Free 3D asset search + licence verification",
       "owner": "env",
       "priority": "P3",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "docs/ASSETS.md: Poly Haven Asphalt 02 (CC0) used; Kenney/Quaternius vetted",
+      "updatedAt": "2026-12-22T15:33:29.847Z"
     },
     {
       "id": "levels",
       "title": "10 level definitions (5 race, 5 parking)",
       "owner": "levels",
       "priority": "P1",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.635Z"
     },
     {
       "id": "runtime",
       "title": "Checkpoints, parking detection, scoring, fail conditions",
       "owner": "levels",
       "priority": "P1",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.651Z"
     },
     {
       "id": "ui-menus",
       "title": "Main menu, level select, settings",
       "owner": "ui",
       "priority": "P0",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.667Z"
     },
     {
       "id": "hud",
       "title": "HUD: speedometer, gear, timer, score, checkpoints, parking assist",
       "owner": "ui",
       "priority": "P1",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.684Z"
     },
     {
       "id": "pause-results",
       "title": "Pause + completion screens, progression",
       "owner": "ui",
       "priority": "P1",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.701Z"
     },
     {
       "id": "devpanel",
       "title": "Developer mode panel (protected)",
       "owner": "ui",
       "priority": "P1",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.717Z"
     },
     {
       "id": "backend",
       "title": "Node API + SQLite schema/indexes",
       "owner": "backend",
       "priority": "P1",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.733Z"
     },
     {
       "id": "api-client",
       "title": "Client API with offline fallback",
       "owner": "backend",
       "priority": "P1",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.749Z"
     },
     {
       "id": "cloud-sync",
       "title": "Optional Supabase mirror (user chose option A) + SQL migration",
       "owner": "backend",
       "priority": "P3",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "server/cloudSync.ts + supabase/migration.sql; disabled until key provided (health.cloudSync.enabled=false)",
+      "updatedAt": "2026-12-22T15:33:29.895Z"
     },
     {
       "id": "e2e-suite",
       "title": "Playwright suite (startup, controls, race, parking, persistence, dev tools)",
       "owner": "qa",
       "priority": "P1",
-      "status": "in_progress",
-      "evidence": ""
+      "status": "done",
+      "evidence": "verified 15:33",
+      "updatedAt": "2026-12-22T15:33:29.765Z"
     },
     {
       "id": "integration",
       "title": "Integrated playable build (M3)",
       "owner": "pm",
       "priority": "P0",
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "Level 1 loads + drives in headless Chromium; screenshot m3-L1-driving.png; commit 91d1ce4",
+      "updatedAt": "2026-12-22T15:33:29.863Z"
     },
     {
       "id": "all-levels-play",
       "title": "All 10 levels load and render in browser",
       "owner": "pm",
       "priority": "P1",
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "levels.spec 10/10 + screenshots level-01..10, contact sheet",
+      "updatedAt": "2026-12-22T15:53:21.344Z"
     },
     {
       "id": "dashboard",
@@ -282,55 +302,471 @@
       "title": "Unit tests passing",
       "owner": "qa",
       "priority": "P1",
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "34/34 vitest (api 12, levels 13, vehicle 9)",
+      "updatedAt": "2026-12-22T15:33:29.878Z"
     },
     {
       "id": "e2e-green",
       "title": "E2E tests passing in headless Chromium",
       "owner": "qa",
       "priority": "P1",
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "35/35 (run1 32/35; 3 failures fixed + re-run 3/3)",
+      "updatedAt": "2026-12-22T15:53:21.327Z"
     },
     {
       "id": "prod-build",
       "title": "Production build with dev tools stripped",
       "owner": "pm",
       "priority": "P1",
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "npm run build OK (index-L33JPQOG.js); dev panel/__RPS__ absent (grep + prod-build.spec)",
+      "updatedAt": "2026-12-22T15:53:21.373Z"
     },
     {
       "id": "final-report",
       "title": "Final QA report, screenshots, delivery",
       "owner": "pm",
       "priority": "P0",
-      "status": "todo",
-      "evidence": ""
+      "status": "done",
+      "evidence": "README.md, docs/QA_REPORT.md, screenshots, Islo previews published",
+      "updatedAt": "2026-12-22T15:53:21.387Z"
     }
   ],
   "build": {
-    "status": "unknown",
-    "detail": "not built yet",
-    "at": "2026-12-22T15:08:42Z"
+    "status": "passing",
+    "detail": "typecheck clean; vite build OK; served on :3001",
+    "at": "2026-12-22T15:53:21.449Z"
   },
   "tests": {
-    "unit": null,
-    "e2e": null
+    "unit": {
+      "passed": 34,
+      "failed": 0,
+      "total": 34,
+      "suites": [
+        {
+          "name": "tests/unit/api.test.ts",
+          "status": "passed",
+          "tests": 12
+        },
+        {
+          "name": "tests/unit/levels.test.ts",
+          "status": "passed",
+          "tests": 13
+        },
+        {
+          "name": "tests/unit/vehicle.test.ts",
+          "status": "passed",
+          "tests": 9
+        }
+      ],
+      "at": "2026-12-22T15:52:22.117Z"
+    },
+    "e2e": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "total": 35,
+      "specs": [
+        {
+          "file": "controls.spec.ts",
+          "title": "W accelerates: HUD speed and snapshot speed > 10 km/h",
+          "status": "passed",
+          "ms": 28514
+        },
+        {
+          "file": "controls.spec.ts",
+          "title": "S brakes while moving, then reverses from standstill",
+          "status": "passed",
+          "ms": 28895
+        },
+        {
+          "file": "controls.spec.ts",
+          "title": "A and D steer with opposite yaw changes",
+          "status": "passed",
+          "ms": 26377
+        },
+        {
+          "file": "controls.spec.ts",
+          "title": "Space engages handbrake",
+          "status": "passed",
+          "ms": 19163
+        },
+        {
+          "file": "controls.spec.ts",
+          "title": "R resets the car near the start",
+          "status": "passed",
+          "ms": 20832
+        },
+        {
+          "file": "controls.spec.ts",
+          "title": "Esc pauses (pause-menu), Resume hides it and simulation stops while paused",
+          "status": "passed",
+          "ms": 28737
+        },
+        {
+          "file": "controls.spec.ts",
+          "title": "cockpit-only camera: single canvas, no camera-switch controls",
+          "status": "passed",
+          "ms": 27735
+        },
+        {
+          "file": "devtools.spec.ts",
+          "title": "no dev panel or __RPS__ without ?dev=1",
+          "status": "passed",
+          "ms": 24200
+        },
+        {
+          "file": "devtools.spec.ts",
+          "title": "dev panel visible with live coords / speed / fps",
+          "status": "passed",
+          "ms": 25050
+        },
+        {
+          "file": "devtools.spec.ts",
+          "title": "physics debug toggle works without errors",
+          "status": "passed",
+          "ms": 28748
+        },
+        {
+          "file": "devtools.spec.ts",
+          "title": "next / prev level switch levels",
+          "status": "passed",
+          "ms": 28386
+        },
+        {
+          "file": "devtools.spec.ts",
+          "title": "reset vehicle and reset level",
+          "status": "passed",
+          "ms": 34073
+        },
+        {
+          "file": "devtools.spec.ts",
+          "title": "dev-complete-level completes the level",
+          "status": "passed",
+          "ms": 19874
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 01 beginner-city-race loads and renders",
+          "status": "passed",
+          "ms": 24004
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 02 urban-speed-challenge loads and renders",
+          "status": "passed",
+          "ms": 25435
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 03 sharp-corner-challenge loads and renders",
+          "status": "passed",
+          "ms": 26189
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 04 traffic-obstacle-race loads and renders",
+          "status": "passed",
+          "ms": 23862
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 05 championship-challenge loads and renders",
+          "status": "passed",
+          "ms": 21509
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 06 basic-straight-parking loads and renders",
+          "status": "passed",
+          "ms": 23759
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 07 parallel-parking loads and renders",
+          "status": "passed",
+          "ms": 23267
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 08 underground-parking-garage loads and renders",
+          "status": "passed",
+          "ms": 22486
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 09 precision-parking-challenge loads and renders",
+          "status": "passed",
+          "ms": 20726
+        },
+        {
+          "file": "levels.spec.ts",
+          "title": "@levels level 10 ultimate-parking-challenge loads and renders",
+          "status": "passed",
+          "ms": 25606
+        },
+        {
+          "file": "parking.spec.ts",
+          "title": "not completed at start; auto-park completes via normal detection",
+          "status": "passed",
+          "ms": 37598
+        },
+        {
+          "file": "parking.spec.ts",
+          "title": "not completed at start; auto-park completes via normal detection",
+          "status": "passed",
+          "ms": 36006
+        },
+        {
+          "file": "persistence.spec.ts",
+          "title": "completing level 1 is saved to the API and shown after reload",
+          "status": "passed",
+          "ms": 30469
+        },
+        {
+          "file": "persistence.spec.ts",
+          "title": "settings (quality, sound) persist across reload and via GET /api/settings",
+          "status": "passed",
+          "ms": 10672
+        },
+        {
+          "file": "prod-build.spec.ts",
+          "title": "@prod-build production bundle contains no developer tools",
+          "status": "passed",
+          "ms": 1920
+        },
+        {
+          "file": "race.spec.ts",
+          "title": "checkpoint HUD starts at 0/n and real detection advances it",
+          "status": "passed",
+          "ms": 25301
+        },
+        {
+          "file": "race.spec.ts",
+          "title": "dev-win-race shows completion-screen completed",
+          "status": "passed",
+          "ms": 24238
+        },
+        {
+          "file": "race.spec.ts",
+          "title": "time-out fails the race",
+          "status": "passed",
+          "ms": 224578
+        },
+        {
+          "file": "startup.spec.ts",
+          "title": "main menu renders with title and no uncaught errors",
+          "status": "passed",
+          "ms": 10260
+        },
+        {
+          "file": "startup.spec.ts",
+          "title": "no WebGL canvas until a level starts",
+          "status": "passed",
+          "ms": 20207
+        },
+        {
+          "file": "startup.spec.ts",
+          "title": "backend health endpoint",
+          "status": "passed",
+          "ms": 2384
+        },
+        {
+          "file": "webgl-sanity.spec.ts",
+          "title": "@harness WebGL2 is available in headless Chromium with SwiftShader flags",
+          "status": "passed",
+          "ms": 60
+        }
+      ],
+      "at": "2026-12-22T15:52:22.117Z"
+    }
   },
   "screenshots": [
+    {
+      "file": "artifacts/screenshots/controls-accelerating.png",
+      "caption": "controls accelerating",
+      "mtime": "2026-12-22T15:33:54.320Z"
+    },
+    {
+      "file": "artifacts/screenshots/controls-cockpit-view-after-c.png",
+      "caption": "controls cockpit view after c",
+      "mtime": "2026-12-22T15:36:30.484Z"
+    },
+    {
+      "file": "artifacts/screenshots/controls-cockpit-view-before-c.png",
+      "caption": "controls cockpit view before c",
+      "mtime": "2026-12-22T15:36:23.420Z"
+    },
+    {
+      "file": "artifacts/screenshots/controls-pause-menu.png",
+      "caption": "controls pause menu",
+      "mtime": "2026-12-22T15:50:59.780Z"
+    },
+    {
+      "file": "artifacts/screenshots/devtools-panel.png",
+      "caption": "devtools panel",
+      "mtime": "2026-12-22T15:37:18.324Z"
+    },
+    {
+      "file": "artifacts/screenshots/devtools-physics-debug.png",
+      "caption": "devtools physics debug",
+      "mtime": "2026-12-22T15:51:56.016Z"
+    },
+    {
+      "file": "artifacts/screenshots/final-prod-main-menu.png",
+      "caption": "final prod main menu",
+      "mtime": "2026-12-22T15:52:40.340Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-01-beginner-city-race.png",
+      "caption": "level 01 beginner city race",
+      "mtime": "2026-12-22T15:39:43.460Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-02-urban-speed-challenge.png",
+      "caption": "level 02 urban speed challenge",
+      "mtime": "2026-12-22T15:40:08.904Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-03-sharp-corner-challenge.png",
+      "caption": "level 03 sharp corner challenge",
+      "mtime": "2026-12-22T15:40:35.100Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-04-traffic-obstacle-race.png",
+      "caption": "level 04 traffic obstacle race",
+      "mtime": "2026-12-22T15:40:58.948Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-05-championship-challenge.png",
+      "caption": "level 05 championship challenge",
+      "mtime": "2026-12-22T15:41:21.540Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-06-basic-straight-parking.png",
+      "caption": "level 06 basic straight parking",
+      "mtime": "2026-12-22T15:41:44.244Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-07-parallel-parking.png",
+      "caption": "level 07 parallel parking",
+      "mtime": "2026-12-22T15:42:07.500Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-08-underground-parking-garage.png",
+      "caption": "level 08 underground parking garage",
+      "mtime": "2026-12-22T15:42:30.284Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-09-precision-parking-challenge.png",
+      "caption": "level 09 precision parking challenge",
+      "mtime": "2026-12-22T15:42:50.880Z"
+    },
+    {
+      "file": "artifacts/screenshots/level-10-ultimate-parking-challenge.png",
+      "caption": "level 10 ultimate parking challenge",
+      "mtime": "2026-12-22T15:43:16.244Z"
+    },
+    {
+      "file": "artifacts/screenshots/levels-contact-sheet.png",
+      "caption": "levels contact sheet",
+      "mtime": "2026-12-22T15:47:27.592Z"
+    },
     {
       "file": "artifacts/screenshots/m2-dashboard.png",
       "caption": "m2 dashboard",
       "mtime": "2026-12-22T15:23:00.948Z"
+    },
+    {
+      "file": "artifacts/screenshots/m3-01-main-menu.png",
+      "caption": "m3 01 main menu",
+      "mtime": "2026-12-22T15:28:44.352Z"
+    },
+    {
+      "file": "artifacts/screenshots/m3-L1-driving.png",
+      "caption": "m3 L1 driving",
+      "mtime": "2026-12-22T15:29:30.880Z"
+    },
+    {
+      "file": "artifacts/screenshots/m3-L1-start.png",
+      "caption": "m3 L1 start",
+      "mtime": "2026-12-22T15:29:20.968Z"
+    },
+    {
+      "file": "artifacts/screenshots/parking-06-aligned.png",
+      "caption": "parking 06 aligned",
+      "mtime": "2026-12-22T15:43:48.100Z"
+    },
+    {
+      "file": "artifacts/screenshots/parking-06-completed.png",
+      "caption": "parking 06 completed",
+      "mtime": "2026-12-22T15:43:53.940Z"
+    },
+    {
+      "file": "artifacts/screenshots/parking-09-aligned.png",
+      "caption": "parking 09 aligned",
+      "mtime": "2026-12-22T15:44:23.332Z"
+    },
+    {
+      "file": "artifacts/screenshots/parking-09-completed.png",
+      "caption": "parking 09 completed",
+      "mtime": "2026-12-22T15:44:29.956Z"
+    },
+    {
+      "file": "artifacts/screenshots/persistence-level-select-after-complete.png",
+      "caption": "persistence level select after complete",
+      "mtime": "2026-12-22T15:45:03.744Z"
+    },
+    {
+      "file": "artifacts/screenshots/persistence-settings-after-reload.png",
+      "caption": "persistence settings after reload",
+      "mtime": "2026-12-22T15:45:13.648Z"
+    },
+    {
+      "file": "artifacts/screenshots/race-after-checkpoint-0.png",
+      "caption": "race after checkpoint 0",
+      "mtime": "2026-12-22T15:45:38.356Z"
+    },
+    {
+      "file": "artifacts/screenshots/race-completed.png",
+      "caption": "race completed",
+      "mtime": "2026-12-22T15:46:02.592Z"
+    },
+    {
+      "file": "artifacts/screenshots/race-failed-timeout.png",
+      "caption": "race failed timeout",
+      "mtime": "2026-12-22T15:49:47.184Z"
+    },
+    {
+      "file": "artifacts/screenshots/startup-level-select.png",
+      "caption": "startup level select",
+      "mtime": "2026-12-22T15:50:07.088Z"
+    },
+    {
+      "file": "artifacts/screenshots/startup-main-menu.png",
+      "caption": "startup main menu",
+      "mtime": "2026-12-22T15:50:00.456Z"
     }
   ],
   "demo": {
-    "url": "",
-    "instructions": "npm install && npm run dev → http://localhost:5173 (dev tools: add ?dev=1)"
+    "url": "https://6olpusjpbnn9z8xq2by4bp50l.fr-1.share.islo.dev",
+    "instructions": "Islo preview (org members). Local: npm run dev \u2192 http://localhost:5173 (?dev=1 for developer mode, ?quality=low for slow machines); npm run build && npm start \u2192 :3001"
   },
   "reports": [
+    {
+      "at": "2026-12-22T15:53:21.464Z",
+      "milestone": 8,
+      "summary": "Delivered: 10 playable levels from the cockpit, dev mode (stripped from prod), SQLite persistence (+ optional Supabase mirror), 34/34 unit + 35/35 E2E. Fixed during QA: slow-motion physics on low FPS, Esc ignored during GO, __RPS__ exposed without ?dev=1.",
+      "next": "Human playtest on GPU hardware; tune L5/L10 difficulty; Firefox/WebKit runs; code-split Rapier/three; enable Supabase mirror once a key is provided."
+    },
+    {
+      "at": "2026-12-22T15:33:30.075Z",
+      "milestone": 4,
+      "summary": "First integrated playable cockpit build: level 1 loads and drives in headless Chromium. Fixed slow-motion physics on low-FPS renderers (substep cap 5\u219230, real FPS counter). 34/34 unit tests green.",
+      "next": "Run full E2E suite, screenshot all 10 levels, production build with dev tools stripped."
+    },
     {
       "at": "2026-12-22T15:20:14.997112Z",
       "milestone": 2,

@@ -7,6 +7,8 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
+    // allow the Islo preview proxy (*.share.islo.dev) to reach the dev server
+    allowedHosts: ['.islo.dev', 'localhost', '127.0.0.1'],
     proxy: { '/api': 'http://127.0.0.1:3001', '/dashboard': 'http://127.0.0.1:3001', '/artifacts': 'http://127.0.0.1:3001' },
   },
   preview: { host: '0.0.0.0', port: 4173 },
