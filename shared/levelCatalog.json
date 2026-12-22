@@ -1,0 +1,12 @@
+[
+  { "id": 1, "slug": "beginner-city-race", "name": "Beginner City Race", "type": "race", "difficulty": "easy", "completionCriteria": "Pass all checkpoints and cross the finish line within the time limit." },
+  { "id": 2, "slug": "urban-speed-challenge", "name": "Urban Speed Challenge", "type": "race", "difficulty": "medium", "completionCriteria": "Complete the downtown circuit (2 laps) before time runs out." },
+  { "id": 3, "slug": "sharp-corner-challenge", "name": "Sharp Corner Challenge", "type": "race", "difficulty": "medium", "completionCriteria": "Clear every hairpin checkpoint within the time limit." },
+  { "id": 4, "slug": "traffic-obstacle-race", "name": "Traffic and Obstacle Race", "type": "race", "difficulty": "hard", "completionCriteria": "Weave through moving traffic and obstacles to the finish within the time limit and collision budget." },
+  { "id": 5, "slug": "championship-challenge", "name": "Championship Challenge", "type": "race", "difficulty": "extreme", "completionCriteria": "3 laps of a technical night circuit with a tight time limit and at most 3 collisions." },
+  { "id": 6, "slug": "basic-straight-parking", "name": "Basic Straight Parking", "type": "parking", "difficulty": "easy", "completionCriteria": "Stop inside the marked bay, aligned, and hold for 2 seconds." },
+  { "id": 7, "slug": "parallel-parking", "name": "Parallel Parking", "type": "parking", "difficulty": "medium", "completionCriteria": "Parallel park between two cars at the curb and hold for 2 seconds." },
+  { "id": 8, "slug": "underground-parking-garage", "name": "Underground Parking Garage", "type": "parking", "difficulty": "medium", "completionCriteria": "Navigate the garage and park in the highlighted bay between pillars." },
+  { "id": 9, "slug": "precision-parking-challenge", "name": "Precision Parking Challenge", "type": "parking", "difficulty": "hard", "completionCriteria": "Reverse into a tight bay with low tolerance and no more than 2 collisions." },
+  { "id": 10, "slug": "ultimate-parking-challenge", "name": "Ultimate Parking Challenge", "type": "parking", "difficulty": "extreme", "completionCriteria": "Navigate a cone slalom with moving obstacles and park precisely in a tight bay with zero collisions and a strict time limit." }
+]
