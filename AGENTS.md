@@ -37,6 +37,8 @@ npm run deploy:vercel
 
 Useful flags: `--skip-checks` (emergency only; say so in your report) and `--no-temporary` (fail instead of falling back to a temporary deploy).
 
+**Current production:** https://racing-parking-sim.vercel.app. The Vercel Git integration auto-deploys every push to `main`, so a merged change *is* a deploy. Still run the checks first (`npm run typecheck && npm run test:unit && npm run build`), then confirm the live URL serves the new bundle.
+
 ### Credentials (never commit them)
 
 | Variable | Purpose |
@@ -47,7 +49,7 @@ Useful flags: `--skip-checks` (emergency only; say so in your report) and `--no-
 
 Without a token, the script makes a **temporary deployment**. It is live and public, and it comes with a **claim URL**.
 The owner opens the claim URL while logged in to Vercel to move the deployment into their account.
-Always put the claim URL in your report to the owner.
+Give the claim URL to the owner privately in your report. Never commit it: the repo is public, and the script stores it in the git-ignored `.vercel/claim-url.txt`.
 `.env*` is git-ignored. Never write a token into a tracked file, `status.json` or a log.
 
 ### What "live on Vercel" means here

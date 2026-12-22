@@ -52,7 +52,7 @@ function record(deployment, reportSummary) {
   s.reports ??= [];
   s.reports.unshift({ at: now, milestone: s.currentMilestone, summary: reportSummary,
     next: deployment.status === 'live'
-      ? (deployment.claimUrl ? `Owner: claim the deployment into your Vercel account: ${deployment.claimUrl}` : 'Redeploy after the next merged change.')
+      ? (deployment.claimUrl ? 'Owner: claim the temporary deployment (link in .vercel/claim-url.txt, printed by the script)' : 'Redeploy after the next merged change.')
       : 'Fix the failure above and rerun npm run deploy:vercel.' });
   s.updatedAt = now;
   fs.writeFileSync(statusFile, JSON.stringify(s, null, 2));
@@ -144,7 +144,9 @@ if (!ok) fail(`deployment is not serving the app: ${lastErr}`, { mode, url, clai
 checks.push('live:200');
 
 // 5. Record and notify
-const deployment = { provider: 'vercel', status: 'live', mode, url, claimUrl: claimUrl ?? null, project: mode === 'production' ? project : null, commit: commit(), checks,
+// The claim URL is a capability link: never write it to tracked files (the repo is public).
+if (claimUrl) { fs.mkdirSync(path.join(root, '.vercel'), { recursive: true }); fs.writeFileSync(path.join(root, '.vercel/claim-url.txt'), claimUrl + '\n'); }
+const deployment = { provider: 'vercel', status: 'live', mode, url, claimUrl: claimUrl ? 'see .vercel/claim-url.txt (untracked)' : null, project: mode === 'production' ? project : null, commit: commit(), checks,
   notes: 'Static game on Vercel; /api not deployed, so the client runs in offline mode (localStorage).' };
 record(deployment, `LIVE ON VERCEL (${mode}): ${url}. Commit ${deployment.commit}. Checks: ${checks.join(', ')}.`);
 log(`\x1b[32mLIVE\x1b[0m ${url}`);
