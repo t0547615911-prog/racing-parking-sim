@@ -19,7 +19,7 @@ import type {
 } from '../types';
 import type { BuiltWorld, CockpitRig } from '../contracts';
 import { buildWorld } from '../environment/buildWorld';
-import { createCockpit } from '../environment/cockpit';
+import { createCockpit } from '../environment/premiumCockpit';
 import { LevelRuntime } from '../levels/LevelRuntime';
 import { Vehicle } from './Vehicle';
 import { Input, type InputSnapshot } from './Input';
