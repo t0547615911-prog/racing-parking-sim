@@ -2,7 +2,7 @@
   "project": "Racing & Parking Simulator",
   "startedAt": "2026-12-22T15:08:42Z",
   "deadlineMinutes": 60,
-  "updatedAt": "2026-12-22T16:02:52.027Z",
+  "updatedAt": "2026-12-22T16:54:42.849Z",
   "currentMilestone": 7,
   "milestones": [
     {
@@ -339,8 +339,8 @@
       "owner": "pm",
       "priority": "P0",
       "status": "done",
-      "evidence": "https://express-flint-0m5yk9m.tmp.now (temporary, bec7c7a+dirty)",
-      "updatedAt": "2026-12-22T16:02:52.027Z"
+      "evidence": "https://snappy-maple-r02bgwh.tmp.now (temporary, 2fd6472+dirty)",
+      "updatedAt": "2026-12-22T16:54:42.849Z"
     }
   ],
   "build": {
@@ -771,6 +771,12 @@
   },
   "reports": [
     {
+      "at": "2026-12-22T16:54:42.849Z",
+      "milestone": 7,
+      "summary": "LIVE ON VERCEL (temporary): https://snappy-maple-r02bgwh.tmp.now. Commit 2fd6472+dirty. Checks: typecheck:ok, unit:ok, build:ok, prod-guard:ok, live:200.",
+      "next": "Owner: claim the deployment into your Vercel account: https://vercel.com/claim-deployment?code=32a1a4f8-1477-487f-8557-2ecbb20fc0bf"
+    },
+    {
       "at": "2026-12-22T16:02:52.027Z",
       "milestone": 7,
       "summary": "LIVE ON VERCEL (temporary): https://express-flint-0m5yk9m.tmp.now. Commit bec7c7a+dirty. Checks: typecheck:ok, unit:ok, build:ok, prod-guard:ok, live:200.",
@@ -805,10 +811,10 @@
     "provider": "vercel",
     "status": "live",
     "mode": "temporary",
-    "url": "https://express-flint-0m5yk9m.tmp.now",
-    "claimUrl": "https://vercel.com/claim-deployment?code=0f903c9d-5485-4fe1-aa28-7c1b886979fe",
+    "url": "https://snappy-maple-r02bgwh.tmp.now",
+    "claimUrl": "https://vercel.com/claim-deployment?code=32a1a4f8-1477-487f-8557-2ecbb20fc0bf",
     "project": null,
-    "commit": "bec7c7a+dirty",
+    "commit": "2fd6472+dirty",
     "checks": [
       "typecheck:ok",
       "unit:ok",
@@ -817,6 +823,6 @@
       "live:200"
     ],
     "notes": "Static game on Vercel; /api not deployed, so the client runs in offline mode (localStorage).",
-    "at": "2026-12-22T16:02:52.027Z"
+    "at": "2026-12-22T16:54:42.849Z"
   }
 }
